@@ -1,4 +1,5 @@
 import { mediaItems } from "@/content/media";
+import { getCmsContent } from "@/features/cms/client";
 import type { MediaItem, MediaSlot } from "./types";
 
 export function selectMedia(
@@ -9,5 +10,5 @@ export function selectMedia(
 }
 
 export async function getMedia(slot: MediaSlot): Promise<MediaItem[]> {
-  return selectMedia(mediaItems, slot);
+  return selectMedia((await getCmsContent())?.media ?? mediaItems, slot);
 }

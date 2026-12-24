@@ -6,7 +6,9 @@
 - [ ] Confirm "approximately seven years" of farm operation (draft)
 - [ ] Confirm farm history, size and production details
 - [ ] Phone number, email and address (`business.ts`)
-- [ ] Facebook, Instagram and TikTok page addresses (`business.ts`)
+- [x] Facebook and Instagram page addresses
+- [ ] New Facebook address, once the `gintaura.ph` username is confirmed active
+- [ ] TikTok page address (hidden until then)
 - [ ] Registered business name and registration details
 
 ## Each product
