@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRateLimited } from "./rate-limit";
+import { resolveEmailSettings } from "./settings";
 import { normalizeMobile, validateInquiry } from "./validation";
 
 function form(fields: Record<string, string>) {
@@ -48,5 +49,21 @@ describe("isRateLimited", () => {
     const tries = Array.from({ length: 6 }, (_, i) => isRateLimited("visitor", i));
     expect(tries).toEqual([false, false, false, false, false, true]);
     expect(isRateLimited("visitor", 11 * 60 * 1000)).toBe(false);
+  });
+});
+
+describe("resolveEmailSettings", () => {
+  const env = {
+    CONTACT_FORM_ENABLED: "true",
+    RESEND_API_KEY: "key",
+    INQUIRY_FROM_EMAIL: "from@example.com",
+    INQUIRY_TO_EMAIL: "to@example.com",
+  };
+  it("opens the form only when every condition is met", () => {
+    expect(resolveEmailSettings(env, true)).not.toBeNull();
+    expect(resolveEmailSettings(env, false)).toBeNull();
+    for (const name of Object.keys(env)) {
+      expect(resolveEmailSettings({ ...env, [name]: undefined }, true), name).toBeNull();
+    }
   });
 });

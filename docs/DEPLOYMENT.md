@@ -21,6 +21,7 @@ Check in the project's Git settings that the production branch is `main`.
 | `SHOW_DRAFT_CONTENT` | `true`, only while reviewing drafts. Anyone with the address can then read them |
 | `META_PIXEL_ID` | The number of the Meta Pixel |
 | `GA_MEASUREMENT_ID` | The GA4 ID that starts with `G-` |
+| `CONTACT_FORM_ENABLED` | `true`, only after a test message has arrived. The form stays hidden without it |
 | `RESEND_API_KEY` | API key from resend.com. Mark it as sensitive |
 | `INQUIRY_FROM_EMAIL` | Sender on a domain verified in Resend, such as `website@gintaura.com` |
 | `INQUIRY_TO_EMAIL` | Inbox that receives customer messages |
@@ -39,6 +40,9 @@ the variables are set. This is deliberate: they handle personal data.
   Lead. Automatic event collection is switched off in the code.
 - **Contact form:** verifying the sender domain in Resend needs new DNS records in
   GoDaddy. Get the owner's approval, and do not alter existing email records.
+- **Testing the form:** set `CONTACT_FORM_ENABLED=true` for Vercel's Preview environment
+  only, send a message from a preview deployment, confirm it arrives and that replying
+  works, then set it for Production.
 - The form limits repeat messages per server only. If spam appears, add a Vercel
   Firewall rate limit for `/contact`.
 

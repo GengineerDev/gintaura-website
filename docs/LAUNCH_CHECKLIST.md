@@ -48,6 +48,7 @@ Publishing a product shows its details and allows indexing. It does not enable o
 - [x] Form built (off until the policy and email service are ready)
 - [ ] Inbox and person responsible for replies
 - [ ] Resend account and sender domain
+- [ ] Test message received at the real inbox, then `CONTACT_FORM_ENABLED=true`
 
 ## Technical launch
 

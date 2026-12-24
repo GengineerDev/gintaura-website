@@ -1,18 +1,21 @@
 import "server-only";
 import { isPrivacyPolicyPublished } from "@/features/content/readiness";
+import { resolveEmailSettings } from "./settings";
 
-type EmailSettings = { apiKey: string; from: string; to: string };
-
-function emailSettings(): EmailSettings | null {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.INQUIRY_FROM_EMAIL;
-  const to = process.env.INQUIRY_TO_EMAIL;
-  return apiKey && from && to ? { apiKey, from, to } : null;
+function emailSettings() {
+  return resolveEmailSettings(
+    {
+      CONTACT_FORM_ENABLED: process.env.CONTACT_FORM_ENABLED,
+      RESEND_API_KEY: process.env.RESEND_API_KEY,
+      INQUIRY_FROM_EMAIL: process.env.INQUIRY_FROM_EMAIL,
+      INQUIRY_TO_EMAIL: process.env.INQUIRY_TO_EMAIL,
+    },
+    isPrivacyPolicyPublished(),
+  );
 }
 
-/** The form appears only when messages can arrive and the policy is approved. */
 export function isInquiryFormOpen(): boolean {
-  return isPrivacyPolicyPublished() && emailSettings() !== null;
+  return emailSettings() !== null;
 }
 
 type InquiryEmail = { subject: string; text: string; replyTo?: string };
