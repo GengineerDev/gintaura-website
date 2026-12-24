@@ -5,18 +5,22 @@ Next.js App Router, TypeScript (strict) and Tailwind CSS.
 ```
 src/
   app/            Routes, layouts and metadata only; kept thin
-  components/     Shared UI and layout (added when first needed)
-  config/         Site-wide settings
+  components/     Shared UI and layout
+  config/         Site settings, navigation and approved logo paths
+  content/        Editable text, products, policies and media lists
   features/       Business areas, each with its own types, data and UI
-    catalog/      Products (cart, checkout, etc. join later)
+    catalog/      Products
+    content/      Text, FAQs, policies and business details
+    media/        Photos and videos
 public/           Logos, photos and video posters
-docs/             Architecture and asset guide
+docs/             Guides
 ```
 
 ## Decisions
 
 - **Features own business logic.** Routes compose features; they do not hold data rules.
 - **Replaceable product source.** Pages call `features/catalog/queries.ts`, so the catalog can move to a CMS or commerce platform later.
+- **Draft by default.** Unapproved text is marked `draft`, and Coming Soon products have their details removed on the server, so neither can reach a visitor.
 - **Unknown stays unknown.** An unconfirmed price is `null` and not purchasable. Claims and certifications require an evidence reference.
 - **Money is integer centavos** in PHP. Checkout must recalculate totals on the server and never trust browser prices.
 - **Server-first rendering.** Cache Components is on: catalog content can be cached while cart and stock stay live.
@@ -25,17 +29,19 @@ docs/             Architecture and asset guide
 
 ## Phases
 
-1. **Foundation** - project setup, structure, catalog types, asset locations.
-2. **Brand and layout** - design tokens, header, footer, shared UI, image and video handling.
-3. **Content pages** - home, story, farm, contact and policies, using supplied copy.
-4. **Catalog** - product listing and detail pages with confirmed data.
-5. **Commerce** - cart, checkout, payments, shipping, orders and emails.
-6. **Launch readiness** - SEO, accessibility, performance, security, analytics and privacy.
-7. **Launch** - Vercel and gintaura.com, only when approved.
+1. **Foundation** - done.
+2. **Brand and layout** - done.
+3. **Informational pages, SEO and media structure** - done.
+4. **Content management** - proposed: Sanity, a hosted CMS with its own login, roles, uploads and drafts, so this site needs no admin page. It would replace the files in `src/content` behind the same query functions.
+5. **Contact form and analytics** - Meta Pixel, GA4, UTM and consent. Needs an approved privacy policy first.
+6. **Commerce** - cart, order requests, shipping, payments and order management. Needs the approvals in `LAUNCH_CHECKLIST.md`.
+
+## Known behaviour
+
+- An unknown product address shows the not-found page with `noindex`, but Next.js returns status 200, because Cache Components sends the page shell first. Other unknown addresses return 404.
 
 ## Open decisions
 
-- Commerce backend: hosted platform or custom-built (before Phase 4)
-- Payment methods and provider, and shipping coverage (before Phase 5)
-- Video hosting (Phase 2)
-- Who edits content, and whether a CMS is needed (before Phase 3)
+- Commerce backend: hosted platform or custom-built
+- Payment provider and shipping coverage
+- Video hosting

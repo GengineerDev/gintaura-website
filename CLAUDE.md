@@ -2,10 +2,32 @@
 
 # GINTAURA website
 
-Architecture and phases: `docs/ARCHITECTURE.md`. Asset handling: `docs/ASSETS.md`.
+Filipino natural-products brand rooted in a family farm in San Pablo, Laguna. Customers include older Filipinos, so keep text large and steps simple. First products: Malunggay Capsules, Powder, Flakes and Tea. The brand is not only about malunggay.
+
+Architecture and phases: `docs/ARCHITECTURE.md`. Launch gates: `docs/LAUNCH_CHECKLIST.md`.
+
+## Content and compliance
 
 - Never invent product information, prices, certifications, health claims, testimonials or brand facts. If it is missing, hide the section or ask.
-- Pages read products only through `src/features/catalog/queries.ts`.
+- No claims that a product treats or prevents disease. No "FDA Approved", "Certified Organic", "Chemical-Free" or "Clinically Proven" without evidence on file.
+- The farm has reportedly run for about seven years; the GINTAURA brand is new. Never say the brand is seven years old, state the farm's size, or suggest the farm makes finished supplements.
+- Unapproved text stays `draft`. Only the owner approves changing it to `published`.
+- Do not add checkout, payments or order submission until the owner approves.
+
+## Brand
+
+- Logos come only from `src/config/brand-assets.ts`. Never redraw, recolour, crop or edit files in `GINTAURA-Logo-Kit`, and keep decoration clear of logos.
+- Colors and fonts are tokens in `src/app/globals.css`. Use `gold` for lines and shapes, `gold-ink` for text.
+- Never use stock or generated images as if they showed the farm or products.
+
+## Code
+
+- Pages read products only through `src/features/catalog/queries.ts`, other content through `src/features/content/queries.ts`, and media through `src/features/media/queries.ts`.
 - Prefer Server Components; add `"use client"` only to the smallest interactive part.
-- Do not configure production deployment or DNS until asked.
-- Before finishing: `npm run lint`, `npm run typecheck`, `npm run build`.
+- New external hosts must be added to the Content Security Policy in `next.config.ts`.
+
+## Workflow
+
+- Work on a feature branch. Merging to `main` publishes the site, so it needs the owner's approval.
+- Do not change GoDaddy DNS.
+- Before finishing: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.

@@ -1,14 +1,87 @@
 @import "tailwindcss";
 
-/* Neutral placeholders. Replace with official brand colors and fonts. */
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #171717;
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-forest: #173d32;
+  --color-forest-deep: #102c24;
+  --color-gold: #b98c42;
+  /* Gold is too light for text on ivory. This is the darker tone used for
+     lettering on the approved Facebook cover. */
+  --color-gold-ink: #7a5414;
+  --color-ivory: #f5efe3;
+  --color-cream: #fcf8ee;
+  --color-charcoal: #242522;
+  --color-sage: #dce9cb;
+  --color-botanical: #edf4e4;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --breakpoint-xs: 26rem;
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
+@layer base {
+  html {
+    /* Slightly larger than the browser default, for older readers. */
+    font-size: 112.5%;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-forest);
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 1.6rem + 3vw, 4rem);
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.6rem);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-forest :focus-visible {
+    outline-color: var(--color-sage);
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-forest);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

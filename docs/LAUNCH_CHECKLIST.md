@@ -1,0 +1,50 @@
+# Launch checklist
+
+## Company information
+
+- [ ] Approve mission and vision (`pages.ts`, currently draft)
+- [ ] Confirm "approximately seven years" of farm operation (draft)
+- [ ] Confirm farm history, size and production details
+- [ ] Phone number, email and address (`business.ts`)
+- [ ] Facebook, Instagram and TikTok page addresses (`business.ts`)
+- [ ] Registered business name and registration details
+
+## Each product
+
+- [ ] Description, ingredients, directions, storage and precautions
+- [ ] Sizes, quantities, packaging and prices
+- [ ] Stock and availability
+- [ ] Regulatory requirements and any required label statement checked with a qualified adviser
+- [ ] Evidence on file for every claim or certification
+- [ ] Approved photos
+- [ ] Change `publicationStatus` to `"published"` in `products.ts`
+
+Publishing a product shows its details and allows indexing. It does not enable ordering.
+
+## Policies
+
+- [ ] Fill in the [bracketed] details in `policies.ts`
+- [ ] Legal review of privacy, terms, shipping and returns
+- [ ] Change each status to `"published"`
+
+## Before ordering can be built and opened
+
+- [ ] Payment methods and provider
+- [ ] Delivery areas, fees and estimates (five to seven working days is unconfirmed)
+- [ ] Returns, refunds and cancellation steps
+- [ ] Who receives and processes orders
+- [ ] Owner approval to enable ordering
+
+## Before Meta ads (February 2027)
+
+- [ ] Privacy policy published
+- [ ] Meta Pixel and GA4 accounts
+- [ ] Consent-based tracking built and tested
+- [ ] Product landing pages published
+
+## Technical launch
+
+- [ ] Owner approves the website
+- [ ] gintaura.com connected (see `DEPLOYMENT.md`)
+- [ ] `SITE_INDEXABLE=true`, and `SHOW_DRAFT_CONTENT` removed
+- [ ] Test on a real iPhone and Android phone

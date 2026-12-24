@@ -1,14 +1,29 @@
 # Brand assets
 
-| Asset | Location | Preferred format |
-| --- | --- | --- |
-| Logos | `public/brand/` | SVG, plus a large transparent PNG |
-| Product photos | `public/images/products/<product-slug>/` | JPG or PNG, about 2000 px on the long side |
-| Farm photos | `public/images/farm/` | JPG, about 2400 px wide |
-| Video poster images | `public/video-posters/` | JPG, same aspect ratio as the video |
-| Farm videos | **Not in this repository** | MP4 masters, kept in shared storage |
+The approved logo kit is stored untouched in
+`public/images/brand/GINTAURA-Logo-Kit/`. Do not rename, edit or replace its files.
 
-- Use lowercase, hyphenated names, such as `front-label.jpg`.
-- Everything in `public/` is publicly downloadable. Do not put drafts, contracts or certificates there.
-- Videos are too large for Git. They will be served from a video or file host chosen in Phase 2.
-- Confirm usage rights, and consent from anyone recognizable, before supplying photos or videos.
+`src/config/brand-assets.ts` lists the versions the site uses:
+
+| Place | Version |
+| --- | --- |
+| Desktop header | Horizontal, transparent |
+| Mobile header | Horizontal compact, transparent |
+| Homepage | Primary stacked, transparent |
+| Footer (dark) | Reversed wordmark |
+| Favicon and small elements | Simplified flat icon |
+
+Next.js resizes and compresses logos when they are displayed, so the originals
+never need to be changed.
+
+Files made from the kit:
+
+- `src/app/icon.svg` - a copy of the flat icon
+- `src/app/apple-icon.png` - the flat icon on ivory
+- `public/images/social/gintaura-social-share.png` - 1200 x 630 link preview
+
+`public/images/botanical/malunggay-sprig.svg` is a decorative drawing. It does not
+show the farm. Everything in `public/` can be downloaded by anyone, so never put
+drafts, contracts or certificates there.
+
+For photos and videos, see [MEDIA_GUIDE.md](MEDIA_GUIDE.md).
