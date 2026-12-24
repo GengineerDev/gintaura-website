@@ -20,7 +20,7 @@ export const policies: readonly Policy[] = [
         heading: "Information we collect",
         body: [
           "When you contact us or place an order, we collect the details you give us, such as your name, contact details and delivery address.",
-          "With your permission, we also use analytics and advertising cookies to understand how the website is used.",
+          "With your permission, we also use cookies from Meta (Meta Pixel) and Google (Google Analytics) to understand how our website and ads are used. You can change your choice at any time through Cookie choices at the bottom of each page.",
         ],
       },
       {

@@ -12,6 +12,8 @@ src/
     catalog/      Products
     content/      Text, FAQs, policies and business details
     media/        Photos and videos
+    analytics/    Consent, Meta Pixel, GA4 and campaign labels
+    inquiries/    Contact form
 public/           Logos, photos and video posters
 docs/             Guides
 ```
@@ -33,7 +35,7 @@ docs/             Guides
 2. **Brand and layout** - done.
 3. **Informational pages, SEO and media structure** - done.
 4. **Content management** - proposed: Sanity, a hosted CMS with its own login, roles, uploads and drafts, so this site needs no admin page. It would replace the files in `src/content` behind the same query functions.
-5. **Contact form and analytics** - Meta Pixel, GA4, UTM and consent. Needs an approved privacy policy first.
+5. **Contact form and analytics** - built and switched off. See `DEPLOYMENT.md` for what turns them on. Meta events for carts and purchases arrive with phase 6.
 6. **Commerce** - cart, order requests, shipping, payments and order management. Needs the approvals in `LAUNCH_CHECKLIST.md`.
 
 ## Known behaviour

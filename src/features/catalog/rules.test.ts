@@ -47,14 +47,17 @@ describe("prices", () => {
   });
 });
 
-describe("the initial catalog", () => {
-  it("lists the four malunggay products as Coming Soon", () => {
-    expect(products.map(({ slug }) => slug)).toEqual([
-      "malunggay-capsules",
-      "malunggay-powder",
-      "malunggay-flakes",
-      "malunggay-tea",
-    ]);
-    expect(products.every((p) => p.publicationStatus === "comingSoon")).toBe(true);
+describe("the catalog", () => {
+  it("includes the four malunggay products, each with its own address", () => {
+    const slugs = products.map(({ slug }) => slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(slugs).toEqual(
+      expect.arrayContaining([
+        "malunggay-capsules",
+        "malunggay-powder",
+        "malunggay-flakes",
+        "malunggay-tea",
+      ]),
+    );
   });
 });

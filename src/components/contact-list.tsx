@@ -8,14 +8,14 @@ export function ContactList({ contact }: { contact: BusinessDetails["contact"] }
     <address className="space-y-1 not-italic">
       {phone && (
         <p>
-          <a className="underline underline-offset-4" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>
+          <a data-contact="phone" className="underline underline-offset-4" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>
             {phone}
           </a>
         </p>
       )}
       {email && (
         <p>
-          <a className="underline underline-offset-4" href={`mailto:${email}`}>
+          <a data-contact="email" className="underline underline-offset-4" href={`mailto:${email}`}>
             {email}
           </a>
         </p>

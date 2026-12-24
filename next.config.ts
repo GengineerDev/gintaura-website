@@ -2,18 +2,25 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
+/** Tracking hosts are allowed only when their account is configured. */
+const usesMeta = Boolean(process.env.META_PIXEL_ID);
+const usesGoogle = Boolean(process.env.GA_MEASUREMENT_ID);
+const hosts = (meta: string, google: string) =>
+  `${usesMeta && meta ? ` ${meta}` : ""}${usesGoogle && google ? ` ${google}` : ""}`;
+
 /** Add a host here before loading scripts, images or video from it. */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${hosts("https://connect.facebook.net", "https://www.googletagmanager.com")}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${hosts("https://www.facebook.com", "https://www.googletagmanager.com https://*.google-analytics.com")}`,
   "media-src 'self' https:",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""}${hosts("https://www.facebook.com https://connect.facebook.net", "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com")}`,
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  `form-action 'self'${hosts("https://www.facebook.com", "")}`,
+  `frame-src 'self'${hosts("https://www.facebook.com", "")}`,
   "frame-ancestors 'none'",
 ].join("; ");
 

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { brandAssets } from "@/config/brand-assets";
 import { mainNavigation, policyNavigation } from "@/config/navigation";
 import { ContactList } from "@/components/contact-list";
+import { CookieChoicesButton } from "@/features/analytics/analytics";
+import { getAnalyticsConfig } from "@/features/analytics/server";
 import { getBusiness, getSocialLinks } from "@/features/content/queries";
 import { CopyrightYear } from "./copyright-year";
 import { SocialIcon } from "./social-icons";
@@ -36,6 +38,7 @@ export async function SiteFooter() {
                 <li key={platform}>
                   <a
                     href={url}
+                    data-contact={platform}
                     aria-label={`GINTAURA on ${label}`}
                     className="flex size-12 items-center justify-center rounded-full border border-sage/50 hover:bg-forest-deep"
                   >
@@ -66,6 +69,11 @@ export async function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {getAnalyticsConfig() && (
+              <li>
+                <CookieChoicesButton />
+              </li>
+            )}
           </ul>
         </nav>
       </div>
