@@ -20,6 +20,14 @@ export const pageTextNames: Record<keyof typeof pageBlocks, string> = {
   farmPartnerships: "Our Farm: Partnerships",
 };
 
+/**
+ * Published Sanity documents can be read by anyone, even if the website hides
+ * them, so unapproved text is imported as a draft that only editors can see.
+ */
+function documentId(id: string, status: ContentBlock["status"]) {
+  return status === "published" ? id : `drafts.${id}`;
+}
+
 /** The site's built-in content as Sanity documents, for the first import. */
 export function buildSeed(): Record<string, unknown>[] {
   return [
@@ -31,7 +39,7 @@ export function buildSeed(): Record<string, unknown>[] {
     },
     ...(Object.entries(pageBlocks) as [keyof typeof pageBlocks, ContentBlock][]).map(
       ([key, { heading, body, status }]) => ({
-        _id: `pageText-${key}`,
+        _id: documentId(`pageText-${key}`, status),
         _type: "pageText",
         name: pageTextNames[key],
         heading,
@@ -40,7 +48,7 @@ export function buildSeed(): Record<string, unknown>[] {
       }),
     ),
     ...faqs.map(({ question, answer, status }: Faq, index) => ({
-      _id: `faq-${index + 1}`,
+      _id: documentId(`faq-${index + 1}`, status),
       _type: "faq",
       question,
       answer,

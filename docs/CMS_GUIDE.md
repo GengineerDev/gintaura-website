@@ -1,6 +1,8 @@
 # Content editing with Sanity
 
-The team edits products, photos, videos, story and farm text, FAQs, contact details and social links in Sanity. Changes appear on the website by themselves, usually within 5 to 10 minutes, once someone visits the page.
+**Editing site:** https://gintaura.sanity.studio (sign in with an invited Sanity account)
+
+The team edits products, photos, videos, story and farm text, FAQs, contact details and social links in Sanity. Changes appear on the website by themselves, usually within about 10 minutes. If a page still looks old, wait a little and reload it twice.
 
 Policies, tracking, the contact form and ordering are **not** in Sanity. The website never reads them from there.
 
@@ -8,6 +10,7 @@ Policies, tracking, the contact form and ordering are **not** in Sanity. The web
 
 - **Publish means public.** Drafts stay in Sanity until someone presses Publish.
 - **Upload approved material only.** On the Free plan, anyone who has a file's address can open it, even before publishing. Do not upload processing or production footage until it is cleared.
+- **Leave unapproved text as a draft.** Turning off "Show on the website" hides it from the site, but published text can still be read directly from Sanity.
 - **Do not publish unconfirmed prices or details,** even on a Coming Soon product. The website hides them, but published entries can be read by others directly from Sanity.
 - Everyone who can edit can also publish on the Free plan, so invite only people trusted to approve content.
 - Sanity blocks "FDA Approved", "Certified Organic", "Chemical-Free" and "Clinically Proven", and warns about medical words. This helps, but it does not replace a review.
@@ -25,23 +28,27 @@ Policies, tracking, the contact form and ordering are **not** in Sanity. The web
 - Down: the pages already published stay up as they are, and update again once Sanity is back.
 - Down during a new deployment: that deployment starts with the content in `src/content`, then switches back to Sanity by itself. Keep `src/content/business.ts` up to date with the current social links for this reason.
 
-## Connecting the project (once)
+## Setup
 
-1. Create a Sanity project on the Free plan with a **public** dataset named `production`.
-2. Put the project ID in `studio/project.ts`. It is not secret.
-3. On a computer with Node.js 22.21 or newer, signed in to Sanity by an administrator:
+- Project ID `fllgm1o9`, public dataset `production`. Neither is secret.
+- The starting content was imported on 24 December 2026. **Do not import it again.**
+- Vercel needs two variables, first for Preview and, after approval, for Production. Redeploy after adding them:
 
-   ```bash
-   npm run cms:seed
-   cd studio
-   npm install
-   npx sanity login
-   npx sanity datasets import seed.ndjson production
-   npm run deploy
-   ```
+  ```
+  SANITY_PROJECT_ID=fllgm1o9
+  SANITY_DATASET=production
+  ```
 
-   Import once only, before anyone edits. It copies in the website's current content.
-4. Test on a Vercel preview: set `SANITY_PROJECT_ID` for the Preview environment only.
-5. After approval, set `SANITY_PROJECT_ID` for Production and redeploy.
+- The website needs no Sanity token. Never add one to Vercel or GitHub.
+- To disconnect, remove `SANITY_PROJECT_ID` and redeploy.
 
-To disconnect, remove `SANITY_PROJECT_ID` and redeploy.
+After changing anything in `studio/`, publish the editing site again from a computer with Node.js 22.21 or newer:
+
+```bash
+cd studio
+npm install
+npx sanity login
+npm run deploy
+```
+
+For a new, empty Sanity project only: run `npm run cms:seed`, then in `studio/` run `npx sanity datasets import seed.ndjson --dataset production --missing`. `--missing` skips entries that already exist.
