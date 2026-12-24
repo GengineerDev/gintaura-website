@@ -1,5 +1,5 @@
 import { getBusiness, getSocialLinks } from "@/features/content/queries";
-import { SocialIcon } from "./social-icons";
+import { SocialAnchor } from "./social-links";
 
 export async function SocialSection() {
   const [{ socialHandle }, links] = await Promise.all([getBusiness(), getSocialLinks()]);
@@ -12,16 +12,12 @@ export async function SocialSection() {
       </p>
       {links.length > 0 ? (
         <ul className="mt-7 flex flex-wrap gap-3">
-          {links.map(({ platform, label, url }) => (
-            <li key={platform}>
-              <a
-                href={url}
-                data-contact={platform}
+          {links.map((link) => (
+            <li key={link.platform}>
+              <SocialAnchor
+                link={link}
                 className="flex min-h-13 items-center gap-3 rounded-full border-2 border-forest px-6 font-semibold text-forest hover:bg-forest hover:text-cream"
-              >
-                <SocialIcon platform={platform} />
-                {label}
-              </a>
+              />
             </li>
           ))}
         </ul>

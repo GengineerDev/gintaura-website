@@ -6,8 +6,9 @@ export const business: BusinessDetails = {
   shortDescription: "Filipino Natural Products",
   socialHandle: "@gintaura.ph",
   social: {
-    facebook: null,
-    instagram: null,
+    // The shorter facebook.com/gintaura.ph is planned but not active yet.
+    facebook: "https://www.facebook.com/people/Gintaura/61597663545557/",
+    instagram: "https://www.instagram.com/gintaura.ph",
     tiktok: null,
   },
   contact: {
