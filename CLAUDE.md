@@ -11,6 +11,7 @@ Architecture and phases: `docs/ARCHITECTURE.md`. Launch gates: `docs/LAUNCH_CHEC
 - Never invent product information, prices, certifications, health claims, testimonials or brand facts. If it is missing, hide the section or ask.
 - No claims that a product treats or prevents disease. No "FDA Approved", "Certified Organic", "Chemical-Free" or "Clinically Proven" without evidence on file.
 - The farm has reportedly run for about seven years; the GINTAURA brand is new. Never say the brand is seven years old, state the farm's size, or suggest the farm makes finished supplements.
+- Call it "the San Pablo farm", never a factory. No manufacturing claims, and no processing footage or photos, until the owner confirms the activities and permits.
 - Unapproved text stays `draft`. Only the owner approves changing it to `published`.
 - Do not add checkout, payments or order submission until the owner approves.
 
@@ -25,6 +26,9 @@ Architecture and phases: `docs/ARCHITECTURE.md`. Launch gates: `docs/LAUNCH_CHEC
 - Pages read products only through `src/features/catalog/queries.ts`, other content through `src/features/content/queries.ts`, and media through `src/features/media/queries.ts`.
 - Prefer Server Components; add `"use client"` only to the smallest interactive part.
 - New external hosts must be added to the Content Security Policy in `next.config.ts`.
+
+- Nothing may collect personal data unless `isPrivacyPolicyPublished()` is true. Do not log personal details.
+- Fire a tracking event only when the action really happened.
 
 ## Workflow
 

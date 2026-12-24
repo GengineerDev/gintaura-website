@@ -19,8 +19,28 @@ Check in the project's Git settings that the production branch is `main`.
 | `NEXT_PUBLIC_SITE_URL` | `https://gintaura.com`, when the domain is connected |
 | `SITE_INDEXABLE` | `true`, only at public launch |
 | `SHOW_DRAFT_CONTENT` | `true`, only while reviewing drafts. Anyone with the address can then read them |
+| `META_PIXEL_ID` | The number of the Meta Pixel |
+| `GA_MEASUREMENT_ID` | The GA4 ID that starts with `G-` |
+| `RESEND_API_KEY` | API key from resend.com. Mark it as sensitive |
+| `INQUIRY_FROM_EMAIL` | Sender on a domain verified in Resend, such as `website@gintaura.com` |
+| `INQUIRY_TO_EMAIL` | Inbox that receives customer messages |
 
-Redeploy after changing a variable.
+Redeploy after changing a variable. Enter keys only in Vercel, never in Git or chat.
+
+## Turning on tracking and the contact form
+
+Both stay off until the privacy policy is `published` in `policies.ts`, even when
+the variables are set. This is deliberate: they handle personal data.
+
+- **Google Analytics:** in the data stream's Enhanced measurement settings, turn off
+  page changes based on browser history events. The site sends its own page views,
+  so leaving it on counts pages twice.
+- **Meta:** use Meta's test events tool to confirm PageView, ViewContent, Contact and
+  Lead. Automatic event collection is switched off in the code.
+- **Contact form:** verifying the sender domain in Resend needs new DNS records in
+  GoDaddy. Get the owner's approval, and do not alter existing email records.
+- The form limits repeat messages per server only. If spam appears, add a Vercel
+  Firewall rate limit for `/contact`.
 
 ## Connecting gintaura.com (after approval)
 

@@ -39,12 +39,19 @@ Publishing a product shows its details and allows indexing. It does not enable o
 
 - [ ] Privacy policy published
 - [ ] Meta Pixel and GA4 accounts
-- [ ] Consent-based tracking built and tested
+- [x] Consent-based tracking built (off until the policy and IDs are ready)
+- [ ] Tracking confirmed with the real accounts on gintaura.com
 - [ ] Product landing pages published
+
+## Contact form
+
+- [x] Form built (off until the policy and email service are ready)
+- [ ] Inbox and person responsible for replies
+- [ ] Resend account and sender domain
 
 ## Technical launch
 
 - [ ] Owner approves the website
-- [ ] gintaura.com connected (see `DEPLOYMENT.md`)
+- [x] gintaura.com connected
 - [ ] `SITE_INDEXABLE=true`, and `SHOW_DRAFT_CONTENT` removed
 - [ ] Test on a real iPhone and Android phone

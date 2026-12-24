@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+import { Suspense } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/config/site";
+import { Analytics, ConsentBanner } from "@/features/analytics/analytics";
+import { getAnalyticsConfig } from "@/features/analytics/server";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -27,6 +30,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#F5EFE3" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const analytics = getAnalyticsConfig();
   return (
     <html
       lang={siteConfig.locale}
@@ -44,6 +48,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        {analytics && (
+          <>
+            <ConsentBanner />
+            <Suspense fallback={null}>
+              <Analytics config={analytics} />
+            </Suspense>
+          </>
+        )}
       </body>
     </html>
   );

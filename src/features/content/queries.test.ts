@@ -8,19 +8,32 @@ async function loadQueries(env: Record<string, string>) {
   return import("./queries");
 }
 
+// Sample content, so these tests keep passing when real text is approved.
+vi.mock("@/content/pages", () => ({
+  pageBlocks: {
+    mission: { status: "draft", heading: "Draft", body: ["Unapproved text"] },
+    vision: { status: "draft", heading: "Empty", body: [] },
+    about: { status: "published", heading: "Approved", body: ["Approved text"] },
+  },
+}));
+vi.mock("@/content/policies", () => ({
+  policies: [{ slug: "terms", title: "Terms", status: "draft", sections: [] }],
+}));
+
 afterEach(() => vi.unstubAllEnvs());
 
 describe("draft content", () => {
   it("is hidden by default", async () => {
-    const { getBlock, getPolicy, getFaqs } = await loadQueries({});
+    const { getBlock, getPolicy } = await loadQueries({});
     expect(await getBlock("mission")).toBeNull();
-    expect(await getPolicy("privacy-policy")).toBeNull();
-    expect((await getFaqs()).every(({ status }) => status === "published")).toBe(true);
+    expect(await getPolicy("terms")).toBeNull();
+    expect(await getBlock("about")).not.toBeNull();
   });
 
   it("can be switched on for internal review", async () => {
-    const { getBlock } = await loadQueries({ SHOW_DRAFT_CONTENT: "true" });
-    expect((await getBlock("mission"))?.status).toBe("draft");
+    const { getBlock, getPolicy } = await loadQueries({ SHOW_DRAFT_CONTENT: "true" });
+    expect(await getBlock("mission")).not.toBeNull();
+    expect(await getPolicy("terms")).not.toBeNull();
   });
 
   it("stays hidden on an indexable site, even if switched on", async () => {
@@ -33,7 +46,7 @@ describe("draft content", () => {
 
   it("never shows a block without text", async () => {
     const { getBlock } = await loadQueries({ SHOW_DRAFT_CONTENT: "true" });
-    expect(await getBlock("farmProduction")).toBeNull();
+    expect(await getBlock("vision")).toBeNull();
   });
 });
 

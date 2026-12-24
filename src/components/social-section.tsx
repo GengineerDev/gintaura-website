@@ -16,6 +16,7 @@ export async function SocialSection() {
             <li key={platform}>
               <a
                 href={url}
+                data-contact={platform}
                 className="flex min-h-13 items-center gap-3 rounded-full border-2 border-forest px-6 font-semibold text-forest hover:bg-forest hover:text-cream"
               >
                 <SocialIcon platform={platform} />

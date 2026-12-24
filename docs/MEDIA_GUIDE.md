@@ -55,3 +55,7 @@ To replace an item later, change its `src`. To remove it, set it to `"pending"`.
 - We have the right to use it, and consent from anyone recognizable.
 - It really shows what the text says it shows.
 - Packaging and labels are the approved versions.
+- It does not show processing or production. Hold that footage as `"pending"` until the
+  activities and permits at the San Pablo farm are confirmed.
+
+`npm test` checks the list for missing files, missing alt text and unknown products.

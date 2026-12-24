@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ButtonLink, Container, Paragraphs } from "@/components/ui";
 import { siteConfig } from "@/config/site";
 import { getProductBySlug, getProducts } from "@/features/catalog/queries";
+import { TrackProductView } from "@/features/analytics/track-product-view";
 import {
   formatMoney,
   isPublished,
@@ -98,6 +99,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         product={product}
         images={media.flatMap((item) => (item.kind === "image" ? [item.src] : []))}
       />
+      <TrackProductView productId={product.id} productName={product.name} />
       <nav aria-label="Breadcrumb" className="mb-8">
         <Link href="/shop" className="inline-block py-2 font-medium text-forest underline underline-offset-4">
           All products
@@ -150,6 +152,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               <a
                 key={platform}
                 href={url}
+                data-contact={platform}
                 className="inline-flex min-h-13 items-center rounded-full bg-forest px-7 font-semibold text-cream hover:bg-forest-deep"
               >
                 Ask us on {label}
