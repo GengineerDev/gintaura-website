@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Neutral placeholders. Replace with official brand colors and fonts. */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
