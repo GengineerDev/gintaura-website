@@ -2,10 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { brandAssets } from "@/config/brand-assets";
+import { getSocialLinks } from "@/features/content/queries";
 import { MobileMenu } from "./mobile-menu";
 import { CurrentNavList, NavList } from "./nav-links";
+import { SocialAnchor } from "./social-links";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const social = await getSocialLinks();
   const { horizontal, horizontalCompact } = brandAssets;
   return (
     <header className="sticky top-0 z-40 border-b border-forest/10 bg-cream">
@@ -28,12 +31,34 @@ export function SiteHeader() {
             className="hidden h-auto w-[225px] lg:block"
           />
         </Link>
-        <nav aria-label="Main" className="hidden lg:block">
-          <Suspense fallback={<NavList />}>
-            <CurrentNavList />
-          </Suspense>
-        </nav>
-        <MobileMenu />
+        <div className="hidden items-center lg:flex">
+          <nav aria-label="Main">
+            <Suspense fallback={<NavList />}>
+              <CurrentNavList />
+            </Suspense>
+          </nav>
+          {social.map((link) => (
+            <SocialAnchor
+              key={link.platform}
+              link={link}
+              iconOnly
+              className="flex size-11 items-center justify-center rounded-full text-forest hover:bg-sage"
+            />
+          ))}
+        </div>
+        <MobileMenu>
+          {social.length > 0 && (
+            <div className="flex flex-wrap gap-3 border-t border-forest/15 py-4">
+              {social.map((link) => (
+                <SocialAnchor
+                  key={link.platform}
+                  link={link}
+                  className="flex min-h-12 items-center gap-3 rounded-full px-4 font-medium text-forest hover:bg-sage"
+                />
+              ))}
+            </div>
+          )}
+        </MobileMenu>
       </div>
     </header>
   );

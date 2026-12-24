@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
+import { SocialInquiryButtons } from "@/components/social-links";
 import { ButtonLink, Container, Paragraphs } from "@/components/ui";
 import { siteConfig } from "@/config/site";
 import { getProductBySlug, getProducts } from "@/features/catalog/queries";
@@ -88,7 +89,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     getSocialLinks(),
   ]);
   const [mainMedia, ...moreMedia] = media;
-  const inquiryLinks = social.filter(({ platform }) => platform !== "tiktok");
   const statements = [...(product.certifications ?? []), ...(product.claims ?? [])].filter(
     ({ evidenceRef }) => evidenceRef.trim() !== "",
   );
@@ -148,16 +148,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           )}
 
           <div className="mt-8 flex flex-wrap gap-4">
-            {inquiryLinks.map(({ platform, label, url }) => (
-              <a
-                key={platform}
-                href={url}
-                data-contact={platform}
-                className="inline-flex min-h-13 items-center rounded-full bg-forest px-7 font-semibold text-cream hover:bg-forest-deep"
-              >
-                Ask us on {label}
-              </a>
-            ))}
+            <SocialInquiryButtons links={social} />
             <ButtonLink href="/how-to-order" variant="secondary">
               How ordering will work
             </ButtonLink>

@@ -1,5 +1,7 @@
 # Photos and videos
 
+> Once Sanity is connected, add photos and videos there instead. See `CMS_GUIDE.md`. The shapes and rules below still apply.
+
 Until official media is added, each space shows a branded botanical illustration.
 
 ## Add or replace an item

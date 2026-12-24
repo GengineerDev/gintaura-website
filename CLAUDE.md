@@ -24,6 +24,7 @@ Architecture and phases: `docs/ARCHITECTURE.md`. Launch gates: `docs/LAUNCH_CHEC
 ## Code
 
 - Pages read products only through `src/features/catalog/queries.ts`, other content through `src/features/content/queries.ts`, and media through `src/features/media/queries.ts`.
+- Sanity supplies content when `SANITY_PROJECT_ID` is set, with `src/content` as fallback (`docs/CMS_GUIDE.md`). Never read policies, tracking, contact-form or ordering settings from Sanity.
 - Prefer Server Components; add `"use client"` only to the smallest interactive part.
 - New external hosts must be added to the Content Security Policy in `next.config.ts`.
 

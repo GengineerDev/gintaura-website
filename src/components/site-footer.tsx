@@ -7,7 +7,7 @@ import { CookieChoicesButton } from "@/features/analytics/analytics";
 import { getAnalyticsConfig } from "@/features/analytics/server";
 import { getBusiness, getSocialLinks } from "@/features/content/queries";
 import { CopyrightYear } from "./copyright-year";
-import { SocialIcon } from "./social-icons";
+import { SocialAnchor } from "./social-links";
 
 const linkStyle = "inline-block py-1.5 underline-offset-4 hover:underline";
 
@@ -34,16 +34,13 @@ export async function SiteFooter() {
           </div>
           {social.length > 0 && (
             <ul className="mt-5 flex gap-3">
-              {social.map(({ platform, label, url }) => (
-                <li key={platform}>
-                  <a
-                    href={url}
-                    data-contact={platform}
-                    aria-label={`GINTAURA on ${label}`}
+              {social.map((link) => (
+                <li key={link.platform}>
+                  <SocialAnchor
+                    link={link}
+                    iconOnly
                     className="flex size-12 items-center justify-center rounded-full border border-sage/50 hover:bg-forest-deep"
-                  >
-                    <SocialIcon platform={platform} />
-                  </a>
+                  />
                 </li>
               ))}
             </ul>

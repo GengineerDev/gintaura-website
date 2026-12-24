@@ -15,7 +15,7 @@ export function NavList({ currentPath, stacked = false }: NavListProps) {
             href={href}
             aria-current={currentPath === href ? "page" : undefined}
             className={`block font-medium text-forest underline-offset-8 decoration-gold decoration-2 hover:underline aria-[current=page]:underline ${
-              stacked ? "py-4 text-lg" : "px-3 py-3"
+              stacked ? "py-4 text-lg" : "whitespace-nowrap px-2 py-3 xl:px-3"
             }`}
           >
             {label}

@@ -1,7 +1,9 @@
 import { OrderingNotice, OrderSteps } from "@/components/order-steps";
+import { SocialInquiryButtons } from "@/components/social-links";
 import { ButtonLink, Container, PageIntro } from "@/components/ui";
 import { getProducts } from "@/features/catalog/queries";
 import { isPublished } from "@/features/catalog/rules";
+import { getSocialLinks } from "@/features/content/queries";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -11,7 +13,8 @@ export const metadata = pageMetadata({
 });
 
 export default async function HowToOrderPage() {
-  const open = (await getProducts()).some(isPublished);
+  const [products, social] = await Promise.all([getProducts(), getSocialLinks()]);
+  const open = products.some(isPublished);
   return (
     <>
       <PageIntro title="How to Order">
@@ -23,6 +26,14 @@ export default async function HowToOrderPage() {
           <h2 className="sr-only">Steps</h2>
           <OrderSteps />
         </div>
+        {social.length > 0 && (
+          <div>
+            <h2 className="mb-6">Questions? Message us</h2>
+            <div className="flex flex-wrap gap-4">
+              <SocialInquiryButtons links={social} />
+            </div>
+          </div>
+        )}
         <div className="flex flex-wrap gap-4">
           <ButtonLink href="/shop">Explore Our Products</ButtonLink>
           <ButtonLink href="/faqs" variant="secondary">

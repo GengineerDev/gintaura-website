@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import { CurrentNavList, NavList } from "./nav-links";
 
-export function MobileMenu() {
+/** `children` appear below the page links. */
+export function MobileMenu({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -45,6 +46,7 @@ export function MobileMenu() {
         <Suspense fallback={<NavList stacked />}>
           <CurrentNavList stacked />
         </Suspense>
+        {children}
       </nav>
     </div>
   );

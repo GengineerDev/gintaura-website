@@ -21,6 +21,8 @@ Environment variables are optional and described in `.env.example`.
 
 ## Updating content
 
+Once Sanity is connected, the team edits everything below except policies in Sanity (see `docs/CMS_GUIDE.md`). These files then serve as the fallback.
+
 | To change | Edit |
 | --- | --- |
 | Contact details, social links | `src/content/business.ts` |
