@@ -24,7 +24,7 @@ type MediaFrameProps = {
 export function MediaFrame({
   item,
   ratio = "landscape",
-  sizes = "(min-width: 1024px) 560px, 100vw",
+  sizes = "(min-width: 1024px) 560px, calc(100vw - 40px)",
   flip = false,
   eager = false,
 }: MediaFrameProps) {
@@ -73,6 +73,7 @@ export function MediaFrame({
             alt={item.alt}
             fill
             sizes={sizes}
+            quality={50}
             preload={eager}
             className="object-cover"
           />

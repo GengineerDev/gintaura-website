@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 50 is for photos. Leafy pictures are heavy, and it looks the same at this size.
+    qualities: [50, 75],
     remotePatterns: cms
       ? [
           {

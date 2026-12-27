@@ -32,7 +32,7 @@ Policies, tracking, the contact form and ordering are **not** in Sanity. The web
 
 While `reviewBuiltInContent` in `src/config/content-review.ts` is `true`, Vercel previews of that branch show the text in `src/content`, not Sanity. Production is not affected. After the wording is approved:
 
-1. Update or add the matching entries in Sanity. New since the first import: the `approach`, `wholesaleTeaser`, `wholesaleNextSteps` and `wholesaleNotice` texts, and three wholesale questions.
+1. Update or add the matching entries in Sanity. New since the first import: the `approach`, `wholesaleTeaser`, `wholesaleNextSteps` and `wholesaleNotice` texts, and three wholesale questions. Also add the email address.
 2. Set `reviewBuiltInContent` to `false`.
 
 Do this before turning Sanity on in Production. Otherwise the older wording in Sanity replaces the approved text.

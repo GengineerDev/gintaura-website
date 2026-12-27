@@ -55,6 +55,7 @@ To replace an item later, change its `src`. To remove it, set it to `"pending"`.
 ## Before approving
 
 - We have the right to use it, and consent from anyone recognizable.
+- Hidden data such as GPS location is removed. Phone photos usually contain it.
 - It really shows what the text says it shows.
 - Packaging and labels are the approved versions.
 - It does not show processing or production. Hold that footage as `"pending"` until the

@@ -30,7 +30,7 @@ export default async function OurStoryPage() {
     <>
       <BreadcrumbData trail={[{ name: "Our Story", path: "/our-story" }]} />
       <PageIntro title="Sharing Philippine malunggay with more people">
-        <p>GINTAURA is a new Philippine brand, beginning with malunggay (moringa).</p>
+        <p>GINTAURA is a new Philippine brand, rooted in our family’s farm.</p>
       </PageIntro>
       <StorySection block={beginning} media={beginningImage} />
       <StorySection block={farm} media={farmImage} mediaFirst />

@@ -9,7 +9,7 @@ export const pageBlocks = {
     status: "published",
     heading: "Rooted in Nature. Inspired by Filipino Agriculture.",
     body: [
-      "GINTAURA is a new Philippine brand built around malunggay, known internationally as moringa.",
+      "GINTAURA is a new Philippine brand built around malunggay, known internationally as moringa. Our journey begins at our family’s farm in San Pablo, Laguna.",
       "Our aim is to present Philippine malunggay clearly and honestly, to customers at home and to buyers abroad.",
     ],
   },
@@ -17,14 +17,14 @@ export const pageBlocks = {
     status: "published",
     heading: "Malunggay from San Pablo, Philippines",
     body: [
-      "Our malunggay story begins in San Pablo City, Laguna, south of Manila.",
+      "Our malunggay story begins at our family’s farm in San Pablo City, Laguna, south of Manila.",
     ],
   },
   beginning: {
     status: "published",
     heading: "The Beginning",
     body: [
-      "GINTAURA is a new Philippine brand built around malunggay, a tree found in gardens and kitchens across the country.",
+      "GINTAURA is a new Philippine brand built around malunggay, a tree found in gardens and kitchens across the country. It grew out of our family’s farm in San Pablo, Laguna.",
       "We started with a simple aim: to present Philippine malunggay clearly and honestly, to customers at home and to buyers abroad.",
     ],
   },
@@ -68,7 +68,7 @@ export const pageBlocks = {
     status: "published",
     heading: "Where our malunggay story begins",
     body: [
-      "Our malunggay story begins in San Pablo City, Laguna, south of Manila.",
+      "Before GINTAURA was a brand, there was our family’s farm in San Pablo City, Laguna, south of Manila.",
     ],
   },
   farmHistory: {

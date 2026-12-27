@@ -9,10 +9,12 @@ type StorySectionProps = {
   media: MediaItem | null | undefined;
   mediaFirst?: boolean;
   tinted?: boolean;
+  /** For the first section on a page, so its photo loads straight away. */
+  eager?: boolean;
 };
 
 /** One heading with text, beside an image. Hidden when the block is. */
-export function StorySection({ block, media, mediaFirst, tinted }: StorySectionProps) {
+export function StorySection({ block, media, mediaFirst, tinted, eager }: StorySectionProps) {
   if (!block) return null;
   return (
     <section className={`py-14 sm:py-20 ${tinted ? "bg-botanical" : ""}`}>
@@ -24,7 +26,7 @@ export function StorySection({ block, media, mediaFirst, tinted }: StorySectionP
           <h2 className="mb-6">{block.heading}</h2>
           <Paragraphs body={block.body} />
         </div>
-        {media !== null && <MediaFrame item={media} flip={!mediaFirst} />}
+        {media !== null && <MediaFrame item={media} flip={!mediaFirst} eager={eager} />}
       </Container>
     </section>
   );

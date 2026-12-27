@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Malunggay from San Pablo, Philippines",
   description:
-    "The GINTAURA malunggay (moringa) story begins in San Pablo City, Laguna, Philippines. See how malunggay is grown from cuttings.",
+    "Visit our family’s farm in San Pablo City, Laguna, Philippines, where the GINTAURA malunggay (moringa) story begins.",
   path: "/our-farm",
 });
 
@@ -40,9 +40,9 @@ export default async function OurFarmPage() {
     <>
       <BreadcrumbData trail={[{ name: "Our Farm", path: "/our-farm" }]} />
       <PageIntro title="Malunggay from San Pablo, Philippines">
-        <p>Malunggay is the Filipino name for moringa.</p>
+        <p>Welcome to our family’s farm, where we grow malunggay, also known as moringa.</p>
       </PageIntro>
-      <StorySection block={introduction} media={introductionImage} />
+      <StorySection block={introduction} media={introductionImage} eager />
       <StorySection block={history} media={null} />
       <StorySection block={cultivation} media={cultivationImage} mediaFirst tinted />
       <StorySection block={production} media={null} />
@@ -52,7 +52,7 @@ export default async function OurFarmPage() {
             <h2 className="mb-8">Around the farm</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {gallery.map((item) => (
-                <MediaFrame key={item.id} item={item} sizes="(min-width: 1024px) 360px, 100vw" />
+                <MediaFrame key={item.id} item={item} sizes="(min-width: 1024px) 360px, calc(100vw - 40px)" />
               ))}
             </div>
           </Container>
