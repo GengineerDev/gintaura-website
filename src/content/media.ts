@@ -18,6 +18,19 @@ const farmPhoto = (
   height,
 });
 
+const productPhoto = (product: string, id: string, alt: string): ImageMedia => ({
+  id,
+  kind: "image",
+  slot: `product.${product}`,
+  category: "product",
+  status: "approved",
+  alt,
+  uploadedOn: "2026-12-27",
+  src: `/images/products/${product}/${id}.jpg`,
+  width: 1200,
+  height: 1200,
+});
+
 /** Shown on two pages. The file itself is kept in GINTAURA's Sanity storage. */
 const farmVideo = (id: string, slot: VideoMedia["slot"]): VideoMedia => ({
   id,
@@ -88,17 +101,8 @@ export const mediaItems: readonly MediaItem[] = [
   ),
   farmVideo("home-plantation-video", "home.farmVideo"),
   farmVideo("farm-plantation-video", "farm.video"),
-  // Temporary. Replace with the product photo due on 29 December 2026.
-  {
-    id: "flakes-in-bag",
-    kind: "image",
-    slot: "product.malunggay-flakes",
-    category: "product",
-    status: "approved",
-    alt: "Dried green malunggay flakes in clear bags.",
-    uploadedOn: "2026-12-27",
-    src: "/images/products/malunggay-flakes/flakes-in-bag.jpg",
-    width: 1200,
-    height: 1200,
-  },
+  // Temporary until new product photos arrive, due on 29 December 2026.
+  productPhoto("malunggay-capsules", "green-capsules", "Green malunggay capsules, seen close up."),
+  productPhoto("malunggay-powder", "powder-in-bowl", "Fine green malunggay powder in a white bowl."),
+  productPhoto("malunggay-flakes", "flakes-in-bag", "Dried green malunggay flakes in clear bags."),
 ];
