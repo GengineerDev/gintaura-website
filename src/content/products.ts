@@ -30,7 +30,7 @@ export const products: readonly Product[] = [
     slug: "malunggay-flakes",
     name: "GINTAURA Malunggay (Moringa) Flakes",
     category: "Malunggay",
-    shortDescription: "Malunggay (Moringa oleifera) leaf in flake form.",
+    shortDescription: "Malunggay (Moringa oleifera), dried and in flake form.",
     publicationStatus: "comingSoon",
     availability: null,
     variants: [],
