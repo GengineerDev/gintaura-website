@@ -10,7 +10,7 @@ import { commitments } from "@/content/pages";
 import { ProductGrid } from "@/features/catalog/product-card";
 import { getProducts } from "@/features/catalog/queries";
 import { isPublished } from "@/features/catalog/rules";
-import { getBlock, getSocialLinks } from "@/features/content/queries";
+import { getBlock, getBusiness, getSocialLinks } from "@/features/content/queries";
 import { HeroVideo } from "@/features/media/hero-media";
 import { MediaFrame } from "@/features/media/media-frame";
 import { getMedia } from "@/features/media/queries";
@@ -64,7 +64,8 @@ async function HeroArtwork() {
 }
 
 export default async function HomePage() {
-  const [products, about, farm, wholesale, [aboutImage], [farmVideo], social] = await Promise.all([
+  const [{ contact }, products, about, farm, wholesale, [aboutImage], [farmVideo], social] = await Promise.all([
+    getBusiness(),
     getProducts(),
     getBlock("about"),
     getBlock("farmTeaser"),
@@ -87,6 +88,7 @@ export default async function HomePage() {
               url: siteConfig.url,
               logo: `${siteConfig.url}${brandAssets.primaryStacked.src}`,
               description: siteConfig.description,
+              ...(contact.email && { email: contact.email }),
               ...(social.length > 0 && { sameAs: social.map(({ url }) => url) }),
             },
             {

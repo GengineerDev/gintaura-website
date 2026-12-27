@@ -81,7 +81,7 @@ export const pageBlocks = {
     heading: "Growing malunggay",
     body: [
       "Malunggay (Moringa oleifera) can be grown from cuttings, which are planted and cared for until new leaves appear.",
-      "The leaves are the part used in our products.",
+      "The four products we are preparing are all made with malunggay.",
     ],
   },
   /** Needs verified facts. Do not suggest the farm makes finished supplements. */
@@ -99,10 +99,11 @@ export const pageBlocks = {
   },
   wholesaleTeaser: {
     status: "published",
-    heading: "For wholesale and international buyers",
+    heading: "Interested in Philippine Moringa Products?",
     body: [
-      "Tell us which product you need, the quantity you have in mind and any specification or packaging requirements.",
-      "We welcome inquiries from Japan, South Korea, Canada, the Philippines and elsewhere. Availability, pricing, documents and shipping are confirmed case by case.",
+      "GINTAURA welcomes inquiries from businesses interested in Philippine moringa products, including buyers in Japan, South Korea, Canada and the Philippines.",
+      "Contact our team to discuss product formats, specifications, packaging requirements, and potential wholesale opportunities.",
+      "International fulfillment, documentation, and commercial arrangements are subject to confirmation.",
     ],
   },
   wholesaleNextSteps: {

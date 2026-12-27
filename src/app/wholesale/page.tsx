@@ -31,7 +31,8 @@ export default async function WholesalePage() {
       <PageIntro title="Wholesale moringa inquiries">
         <p>
           GINTAURA welcomes inquiries about Philippine moringa (malunggay) powder, flakes,
-          capsules and tea from businesses in the Philippines and abroad.
+          capsules and tea from businesses in the Philippines and abroad, including Japan, South
+          Korea and Canada.
         </p>
       </PageIntro>
 
