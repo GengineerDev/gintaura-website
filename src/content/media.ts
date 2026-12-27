@@ -60,7 +60,7 @@ export const mediaItems: readonly MediaItem[] = [
   farmPhoto(
     "portrait-between-malunggay-rows",
     "home.hero",
-    "A smiling GINTAURA representative with arms crossed, standing between rows of malunggay trees.",
+    "David Genesis Pedeglorio, GINTAURA Vice President and co-owner, standing with arms crossed between rows of malunggay trees in San Pablo City, Philippines.",
     [1600, 2000],
   ),
   farmPhoto(
@@ -72,7 +72,7 @@ export const mediaItems: readonly MediaItem[] = [
   farmPhoto(
     "portrait-by-malunggay-trees",
     "story.beginning",
-    "A smiling GINTAURA representative standing on a grassy path beside leafy malunggay trees.",
+    "David Genesis Pedeglorio smiling on a grassy path beside leafy malunggay trees at the family’s farm.",
     [2400, 1600],
   ),
   farmPhoto(
