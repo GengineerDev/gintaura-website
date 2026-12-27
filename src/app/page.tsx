@@ -97,6 +97,17 @@ export default async function HomePage() {
               inLanguage: "en",
               publisher: { "@id": `${siteConfig.url}/#organization` },
             },
+            // Confirmed by the owner. Schema.org has no property for owning a company,
+            // so co-ownership is stated in the description.
+            {
+              "@type": "Person",
+              "@id": `${siteConfig.url}/#david-genesis-pedeglorio`,
+              name: "David Genesis Pedeglorio",
+              jobTitle: "Vice President",
+              description: "Vice President and co-owner of GINTAURA.",
+              image: `${siteConfig.url}/images/farm/portrait-between-malunggay-rows.jpg`,
+              worksFor: { "@id": `${siteConfig.url}/#organization` },
+            },
           ],
         }}
       />
