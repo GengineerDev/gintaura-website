@@ -5,6 +5,7 @@ const farmPhoto = (
   slot: ImageMedia["slot"],
   alt: string,
   [width, height]: [number, number],
+  caption?: string,
 ): ImageMedia => ({
   id,
   kind: "image",
@@ -12,6 +13,7 @@ const farmPhoto = (
   category: "farm",
   status: "approved",
   alt,
+  caption,
   uploadedOn: "2026-12-27",
   src: `/images/farm/${id}.jpg`,
   width,
@@ -74,6 +76,7 @@ export const mediaItems: readonly MediaItem[] = [
     "story.beginning",
     "David Genesis Pedeglorio smiling on a grassy path beside leafy malunggay trees at the family’s farm.",
     [2400, 1600],
+    "David Genesis Pedeglorio\nVice President & Co-owner, GINTAURA",
   ),
   farmPhoto(
     "malunggay-trees",
