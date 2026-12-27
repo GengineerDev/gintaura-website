@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { faqs } from "./faqs";
 import { pageBlocks } from "./pages";
+import { policies } from "./policies";
 import { products } from "./products";
 
 const publicCopy = [
@@ -19,6 +20,12 @@ describe("published copy", () => {
     expect(publicCopy).not.toMatch(
       /hectare|\btons?\b|\d+ ?mg\b|shelf life|bagong pook|seven years|GMP|export[- ]ready|ships? worldwide|minimum order|₱|\bPHP\b|\bUSD\b/i,
     );
+  });
+
+  it("never publishes a policy with blanks still to fill in", () => {
+    for (const { slug, status, sections } of policies) {
+      if (status === "published") expect(JSON.stringify(sections.map(({ body }) => body.join(" "))), slug).not.toMatch(/\[[^\]"]+\]/);
+    }
   });
 
   it("uses both names of the plant on every product", () => {
