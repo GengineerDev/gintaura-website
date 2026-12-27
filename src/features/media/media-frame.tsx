@@ -79,7 +79,11 @@ export function MediaFrame({
           />
         )}
       </div>
-      {item.caption && <figcaption className="mt-3">{item.caption}</figcaption>}
+      {item.caption && (
+        <figcaption className="mt-3 text-base leading-snug whitespace-pre-line first-line:font-semibold first-line:text-forest">
+          {item.caption}
+        </figcaption>
+      )}
       {item.kind === "video" && item.transcript && (
         <details className="mt-3">
           <summary className="cursor-pointer font-semibold text-forest">

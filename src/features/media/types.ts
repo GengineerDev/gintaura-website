@@ -18,6 +18,7 @@ type MediaBase = {
   /** Only "approved" items appear on the site. */
   status: "pending" | "approved";
   alt: string;
+  /** May have two lines: a name, then a role. */
   caption?: string;
   /** YYYY-MM-DD */
   uploadedOn: string;
