@@ -13,16 +13,16 @@ export const policies: readonly Policy[] = [
       {
         heading: "Who we are",
         body: [
-          "GINTAURA is a Philippine brand of malunggay (moringa) products. This website, gintaura.com, is operated by [registered business name, or the owner’s full name if not yet registered], [address]. “We” and “us” in this policy mean this operator.",
-          "For any privacy question or request, contact [name], our data protection officer, at gintaura.ph@gmail.com.",
-          "This policy takes effect on [date].",
+          "GINTAURA is a Philippine brand of malunggay (moringa) products. This website, gintaura.com, is operated by [registered business name or owner’s full name], [address]. “We” and “us” in this policy mean this operator.",
+          "For any privacy question or request, contact [name and role of the privacy contact] at gintaura.ph@gmail.com.",
+          "This policy takes effect on [effective date].",
         ],
       },
       {
         heading: "Information you give us",
         body: [
-          "When you email us or use our contact form, we receive what you choose to send. The form asks for your name, your message, and an email address or mobile number so we can reply. If you came from one of our ads and accepted cookies, the name of that ad campaign is sent with your message.",
-          "When you message us on Facebook or Instagram, we see your public profile name and what you write. Those services also handle your information under their own privacy policies.",
+          "When you email us, we receive your email address and whatever you choose to send. When our contact form is available, it asks for your name, your message, and an email address or mobile number so we can reply. If you came from one of our ads and accepted cookies, the name of that ad campaign is sent with your message.",
+          "When you message us on Facebook or Instagram, we see your profile name and what you write. Those services also handle your information under their own privacy policies.",
           "Please do not send us health records, identification numbers, or bank or card details. We do not need them to answer you.",
           "This website does not take orders or payments yet. We will update this policy before it does.",
         ],
@@ -37,10 +37,10 @@ export const policies: readonly Policy[] = [
       {
         heading: "Cookies and advertising",
         body: [
-          "We use optional cookies from Google Analytics and the Meta Pixel only if you choose Accept when asked. They help us count visits, see which pages and products people view, and learn whether our Facebook and Instagram ads work. Meta and Google may also use this information under their own policies.",
+          "We may use optional cookies from Google Analytics and the Meta Pixel. They load only if you choose Accept when asked. They help us count visits, see which pages and products people view and which contact links they use, and learn whether our Facebook and Instagram ads work. Meta and Google may also use this information under their own policies.",
           "If you choose Decline, these tools do not load, and the website works the same way.",
           "We do not send Google or Meta the name, contact details or message you enter in our contact form.",
-          "Your browser remembers your answer. You can change it at any time through Cookie choices at the bottom of each page.",
+          "Your browser remembers your answer. When these tools are in use, you can change it at any time through Cookie choices at the bottom of each page.",
         ],
       },
       {
@@ -54,7 +54,7 @@ export const policies: readonly Policy[] = [
       {
         heading: "Who receives it",
         body: [
-          "Only the people at GINTAURA who handle inquiries can read your messages.",
+          "Your messages are read by [who can open the GINTAURA inbox and social-media accounts].",
           "These companies process information for us: Vercel, which hosts the website; Resend, which delivers contact-form messages; Google, which provides our email inbox and Google Analytics; Meta, which provides Facebook, Instagram and the Meta Pixel; and Sanity, which stores our video.",
           "These companies may keep information on computers outside the Philippines. We may also give information to authorities when the law requires it.",
         ],
@@ -62,21 +62,21 @@ export const policies: readonly Policy[] = [
       {
         heading: "How long we keep it",
         body: [
-          "We keep inquiries for [two years] after our last conversation, then delete them. We may keep a message longer if we need it for an order, a dispute or a legal requirement.",
-          "The website itself does not keep a copy of contact-form messages. Google Analytics is set to delete visit details after [14 months].",
+          "We keep inquiries for [retention period for inquiries], then delete them. We may keep a message longer if we need it for an order, a dispute or a legal requirement.",
+          "The website itself does not keep a copy of contact-form messages. If we use Google Analytics, visit details are kept for [Google Analytics retention setting].",
         ],
       },
       {
         heading: "How we protect it",
         body: [
-          "The website uses an encrypted connection. Our accounts are limited to the people who need them. No system is completely safe, so if a breach puts you at real risk of serious harm, we will notify you and the National Privacy Commission as the law requires.",
+          "The website uses an encrypted connection. [Other safeguards in use, such as two-step sign-in on the email inbox.] No system is completely safe. If your information is involved in a serious breach, we will follow the notification rules that apply.",
         ],
       },
       {
         heading: "Your rights",
         body: [
           "Under the Data Privacy Act of 2012, you may ask us what information we hold about you and get a copy of it. You may also ask us to correct it, block or delete it, or stop using it, and you may withdraw your consent at any time. You may have the right to claim damages if you are harmed by misuse of your information.",
-          "To make a request, email gintaura.ph@gmail.com. We may ask a question to confirm that it is really you. We aim to answer within [15 working days], free of charge.",
+          "To make a request, email gintaura.ph@gmail.com. We may ask a question to confirm that it is really you. We aim to answer within [response time].",
           "You may also file a complaint with the National Privacy Commission at privacy.gov.ph.",
         ],
       },
