@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Malunggay from San Pablo, Philippines",
   description:
-    "Visit our family’s farm in San Pablo City, Laguna, Philippines, where the GINTAURA malunggay (moringa) story begins.",
+    "The Pedeglorio family farm in San Pablo City, Laguna, Philippines, where the GINTAURA malunggay (moringa) story begins.",
   path: "/our-farm",
 });
 
@@ -40,7 +40,9 @@ export default async function OurFarmPage() {
     <>
       <BreadcrumbData trail={[{ name: "Our Farm", path: "/our-farm" }]} />
       <PageIntro title="Malunggay from San Pablo, Philippines">
-        <p>Welcome to our family’s farm, where we grow malunggay, also known as moringa.</p>
+        <p>
+          Welcome to the Pedeglorio family farm, where we grow malunggay, also known as moringa.
+        </p>
       </PageIntro>
       <StorySection block={introduction} media={introductionImage} eager />
       <StorySection block={history} media={null} />

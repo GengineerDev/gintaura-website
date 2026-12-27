@@ -5,7 +5,7 @@ export const faqs: readonly Faq[] = [
     status: "published",
     question: "What is GINTAURA?",
     answer:
-      "GINTAURA is a new Philippine brand built around malunggay, known internationally as moringa. It grew out of our family’s farm in San Pablo, Laguna.",
+      "GINTAURA is a new Philippine brand built around malunggay, known internationally as moringa. It grew out of the Pedeglorio family farm in San Pablo, Laguna.",
   },
   {
     status: "published",
