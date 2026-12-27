@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   robots: { index: siteConfig.indexable, follow: siteConfig.indexable },
+  // Proves to Google Search Console that GINTAURA owns the site. Public, and must stay.
+  verification: { google: "E6Xm-BglX_aCrfW-jmHlvNK4OXNA5xxdJ6lrCYRuW6w" },
 };
 
 export const viewport: Viewport = { themeColor: "#F5EFE3" };
