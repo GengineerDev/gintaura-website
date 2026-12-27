@@ -16,6 +16,7 @@ export const metadata = pageMetadata({
 export default async function OurFarmPage() {
   const [
     introduction,
+    origins,
     history,
     cultivation,
     production,
@@ -26,6 +27,7 @@ export default async function OurFarmPage() {
     [video],
   ] = await Promise.all([
     getBlock("farmIntroduction"),
+    getBlock("farmOrigins"),
     getBlock("farmHistory"),
     getBlock("farmCultivation"),
     getBlock("farmProduction"),
@@ -45,6 +47,7 @@ export default async function OurFarmPage() {
         </p>
       </PageIntro>
       <StorySection block={introduction} media={introductionImage} eager />
+      <StorySection block={origins} media={null} />
       <StorySection block={history} media={null} />
       <StorySection block={cultivation} media={cultivationImage} mediaFirst tinted />
       <StorySection block={production} media={null} />

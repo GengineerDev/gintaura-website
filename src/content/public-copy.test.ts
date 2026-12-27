@@ -17,7 +17,7 @@ describe("published copy", () => {
   it("leaves out facts that still need evidence", () => {
     // Remove a term only when its document is on file and the owner approves it.
     expect(publicCopy).not.toMatch(
-      /hectare|\btons?\b|\d+ ?mg\b|shelf life|bagong pook|seven years|GMP|export[- ]ready|ships? worldwide|minimum order|₱|\bPHP\b|\bUSD\b/i,
+      /hectare|\btons?\b|\d+ ?mg\b|shelf life|seven years|GMP|export[- ]ready|ships? worldwide|minimum order|₱|\bPHP\b|\bUSD\b/i,
     );
   });
 

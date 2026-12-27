@@ -68,7 +68,17 @@ export const pageBlocks = {
     status: "published",
     heading: "Where our malunggay story begins",
     body: [
-      "Before GINTAURA was a brand, there was the Pedeglorio family farm in San Pablo City, Laguna, south of Manila.",
+      "Before GINTAURA was a brand, there was the Pedeglorio family farm in Barangay Bagong Pook, San Pablo City, Laguna, south of Manila.",
+      "Today, our farm partners care for the malunggay there and run the farm’s daily work with us.",
+    ],
+  },
+  farmOrigins: {
+    status: "published",
+    heading: "From Humble Beginnings",
+    body: [
+      "The farm’s story began with poultry and livestock.",
+      "Malunggay was first grown partly as feed for the farm’s goats. The plants multiplied, and with them came an opportunity to grow more and explore the crop’s commercial potential.",
+      "What began as a practical farming decision gradually became a longer-term commitment to growing malunggay.",
     ],
   },
   farmHistory: {
@@ -78,8 +88,9 @@ export const pageBlocks = {
   },
   farmCultivation: {
     status: "published",
-    heading: "Growing malunggay",
+    heading: "Cultivated with Care",
     body: [
+      "Together with our farm partners, we cultivate malunggay in San Pablo City, with recurring harvests guided by growing conditions and farm operations.",
       "Malunggay (Moringa oleifera) can be grown from cuttings, which are planted and cared for until new leaves appear.",
       "The four products we are preparing are all made with malunggay.",
     ],

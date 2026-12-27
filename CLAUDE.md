@@ -10,6 +10,7 @@ Architecture and phases: `docs/ARCHITECTURE.md`. Launch gates: `docs/LAUNCH_CHEC
 
 - Never invent product information, prices, certifications, health claims, testimonials or brand facts. If it is missing, hide the section or ask.
 - No claims that a product treats or prevents disease. No "FDA Approved", "Certified Organic", "Chemical-Free" or "Clinically Proven" without evidence on file.
+- The Pedeglorio family owns the San Pablo farm; partners run it under the family. Never link anyone’s health to malunggay.
 - The farm has reportedly run for about seven years; the GINTAURA brand is new. Never say the brand is seven years old, state the farm's size, or suggest the farm makes finished supplements.
 - Call it "the San Pablo farm", never a factory. No manufacturing claims, and no processing footage or photos, until the owner confirms the activities and permits.
 - Unapproved text stays `draft`. Only the owner approves changing it to `published`.

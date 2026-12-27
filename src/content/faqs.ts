@@ -62,4 +62,28 @@ export const faqs: readonly Faq[] = [
     question: "Can you supply custom packaging or labels?",
     answer: "Share your requirements with us. Options are subject to confirmation.",
   },
+  {
+    status: "published",
+    question: "Do you have product specifications?",
+    answer:
+      "We are confirming specifications for each product. If you have a requirement, send it to us and we will tell you what can be confirmed.",
+  },
+  {
+    status: "published",
+    question: "Where is your malunggay grown?",
+    answer:
+      "We grow malunggay at the Pedeglorio family farm in San Pablo City, Laguna. Sourcing for each product will be confirmed when it becomes available.",
+  },
+  {
+    status: "published",
+    question: "I am in the Philippines. Can I send an inquiry?",
+    answer:
+      "Yes. You can email or message us about a single product or a wholesale order. Online ordering is not open yet.",
+  },
+  {
+    status: "published",
+    question: "Which packaging formats are you considering?",
+    answer:
+      "Packaging for each product is being finalized. If you are buying for a business, tell us your requirements.",
+  },
 ];
