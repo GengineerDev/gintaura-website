@@ -42,23 +42,23 @@ async function HeroArtwork() {
   const { primaryStacked: logo, primaryStackedReversed: darkLogo } = brandAssets;
   return (
     <>
-    <Image
-      src={logo.src}
-      width={logo.width}
-      height={logo.height}
-      alt={logo.alt}
-      preload
-      sizes="(min-width: 1024px) 460px, 300px"
-      className="mx-auto h-auto w-[300px] lg:w-[460px] dark:hidden"
-    />
-    <Image
-      src={darkLogo.src}
-      width={logo.width}
-      height={logo.height}
-      alt={darkLogo.alt}
-      sizes="(min-width: 1024px) 460px, 300px"
-      className="mx-auto hidden h-auto w-[300px] lg:w-[460px] dark:block"
-    />
+      <Image
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={logo.alt}
+        preload
+        sizes="(min-width: 1024px) 460px, 300px"
+        className="mx-auto h-auto w-[300px] lg:w-[460px] dark:hidden"
+      />
+      <Image
+        src={darkLogo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={darkLogo.alt}
+        sizes="(min-width: 1024px) 460px, 300px"
+        className="mx-auto hidden h-auto w-[300px] lg:w-[460px] dark:block"
+      />
     </>
   );
 }

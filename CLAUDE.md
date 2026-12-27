@@ -18,7 +18,7 @@ Architecture and phases: `docs/ARCHITECTURE.md`. Launch gates: `docs/LAUNCH_CHEC
 ## Brand
 
 - Logos come only from `src/config/brand-assets.ts`. Never redraw, recolour, crop or edit files in `GINTAURA-Logo-Kit`, and keep decoration clear of logos.
-- Colors and fonts are tokens in `src/app/globals.css`. Use `gold` for lines and shapes, `gold-ink` for text.
+- Colors and fonts are tokens in `src/app/globals.css`. Use `gold` for lines and shapes, `gold-ink` for text. Check changes in both the light and dark theme.
 - Never use stock or generated images as if they showed the farm or products.
 
 ## Code
