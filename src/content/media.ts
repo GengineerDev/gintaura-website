@@ -65,4 +65,17 @@ export const mediaItems: readonly MediaItem[] = [
     "A leafy young malunggay tree in the sunshine.",
     [2400, 1600],
   ),
+  // Temporary. Replace with the product photo due on 29 December 2026.
+  {
+    id: "flakes-in-bag",
+    kind: "image",
+    slot: "product.malunggay-flakes",
+    category: "product",
+    status: "approved",
+    alt: "Dried green malunggay flakes in clear bags.",
+    uploadedOn: "2026-12-27",
+    src: "/images/products/malunggay-flakes/flakes-in-bag.jpg",
+    width: 1200,
+    height: 1200,
+  },
 ];
