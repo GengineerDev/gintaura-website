@@ -31,6 +31,7 @@ docs/             Guides
 - **Money is integer centavos** in PHP. Checkout must recalculate totals on the server and never trust browser prices.
 - **Server-first rendering.** Cache Components is on: catalog content can be cached while cart and stock stay live.
 - **Design tokens** live in `src/app/globals.css`, so brand colors and fonts change in one place.
+- **Dark theme changes colors only.** It overrides tokens in `globals.css`. A color used both for text and for backgrounds has a token for each use. Light is the default, and the choice stays in the visitor's browser, apart from cookie consent.
 - **Not indexed by default.** `SITE_INDEXABLE=true` is needed before search engines may list the site.
 
 ## Phases

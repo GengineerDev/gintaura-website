@@ -3,6 +3,8 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { themeScript } from "@/components/theme";
+import { ThemeBrowserBar } from "@/components/theme-toggle";
 import { siteConfig } from "@/config/site";
 import { Analytics, ConsentBanner } from "@/features/analytics/analytics";
 import { getAnalyticsConfig } from "@/features/analytics/server";
@@ -36,8 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.locale}
+      // The script below may add the saved theme before React starts.
+      suppressHydrationWarning
       className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -50,6 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <Suspense fallback={null}>
+          <ThemeBrowserBar />
+        </Suspense>
         {analytics && (
           <>
             <ConsentBanner />

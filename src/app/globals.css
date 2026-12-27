@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-forest: #173d32;
   --color-forest-deep: #102c24;
@@ -12,13 +14,50 @@
   --color-charcoal: #242522;
   --color-sage: #dce9cb;
   --color-botanical: #edf4e4;
+  --color-alert: #a3271b;
+
+  /* The same brand colors by use. Forest is both a text color and a background,
+     so the dark theme below has to change each use separately. */
+  --text-color-forest: var(--color-forest);
+  --text-color-gold-ink: var(--color-gold-ink);
+  --text-color-charcoal: var(--color-charcoal);
+  --border-color-forest: var(--color-forest);
+  --accent-color-forest: var(--color-forest);
+  --background-color-forest: var(--color-forest);
+  --background-color-forest-deep: var(--color-forest-deep);
+  --background-color-cream: var(--color-cream);
+  --background-color-sage: var(--color-sage);
 
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
   --breakpoint-xs: 26rem;
   /* The narrowest screen that fits the full header menu. */
-  --breakpoint-nav: 68rem;
+  --breakpoint-nav: 71rem;
+}
+
+/* Dark theme. Only colors change. Text on forest backgrounds is already light. */
+@layer theme {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-ivory: #10211b;
+    --color-botanical: #152c23;
+    --color-alert: #f0a196;
+    --text-color-forest: #e4ecd6;
+    --text-color-gold-ink: #d9b36c;
+    --text-color-charcoal: #ede7da;
+    --border-color-forest: #a9bfa6;
+    --accent-color-forest: #d9b36c;
+    --background-color-forest: #35775f;
+    --background-color-forest-deep: #2a604c;
+    --background-color-cream: #183027;
+    --background-color-sage: #21443a;
+  }
+
+  /* Large forest areas stay deeper than buttons, so the page keeps its layers. */
+  [data-theme="dark"] .on-forest {
+    --background-color-forest: #0b1914;
+  }
 }
 
 @layer base {
@@ -30,7 +69,7 @@
 
   body {
     background: var(--color-ivory);
-    color: var(--color-charcoal);
+    color: var(--text-color-charcoal);
     font-family: var(--font-sans);
     line-height: 1.65;
   }
@@ -38,7 +77,7 @@
   h1,
   h2,
   h3 {
-    color: var(--color-forest);
+    color: var(--text-color-forest);
     font-family: var(--font-serif);
     font-weight: 500;
     line-height: 1.15;
@@ -64,7 +103,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-forest);
+    outline: 3px solid var(--text-color-forest);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -74,8 +113,8 @@
   }
 
   ::selection {
-    background: var(--color-sage);
-    color: var(--color-forest);
+    background: var(--background-color-sage);
+    color: var(--text-color-forest);
   }
 }
 
