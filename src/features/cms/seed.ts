@@ -15,6 +15,7 @@ export const pageTextNames: Record<keyof typeof pageBlocks, string> = {
   mission: "Our Story: Mission",
   vision: "Our Story: Vision",
   farmIntroduction: "Our Farm: Introduction",
+  farmOrigins: "Our Farm: From humble beginnings",
   farmHistory: "Our Farm: History",
   farmCultivation: "Our Farm: Malunggay",
   farmProduction: "Our Farm: Production and processing",
