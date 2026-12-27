@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // The Sanity Studio is a separate package with its own checks.
     "studio/**",
+    // So is the stock portal.
+    "portal/**",
   ]),
 ]);
 

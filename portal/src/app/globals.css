@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Same brand colors as the website. */
+@theme {
+  --color-forest: #173d32;
+  --color-forest-deep: #102c24;
+  --color-gold: #b98c42;
+  --color-gold-ink: #7a5414;
+  --color-ivory: #f5efe3;
+  --color-cream: #fcf8ee;
+  --color-charcoal: #242522;
+  --color-sage: #dce9cb;
+  --color-alert: #9b2c1f;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-size: 112.5%;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+
+  h1,
+  h2 {
+    color: var(--color-forest);
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html {
+    font-size: 100%;
+  }
+
+  body {
+    background: white;
+  }
+}

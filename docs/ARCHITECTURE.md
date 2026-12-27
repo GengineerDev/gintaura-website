@@ -5,6 +5,7 @@ Next.js App Router, TypeScript (strict) and Tailwind CSS.
 ```
 scripts/          Makes the first Sanity import file
 studio/           Sanity Studio, where the team edits content (separate package)
+portal/           Private stock portal: its own app, database and logins (see portal/README.md)
 src/
   app/            Routes, layouts and metadata only; kept thin
   components/     Shared UI and layout
