@@ -7,12 +7,12 @@ import { track } from "@/features/analytics/tracker";
 import { type InquiryState, submitInquiry } from "./actions";
 
 const inputStyle =
-  "mt-2 block w-full rounded-xl border-2 border-forest/60 bg-cream px-4 py-3 text-charcoal aria-invalid:border-[#a3271b]";
+  "mt-2 block w-full rounded-xl border-2 border-forest/60 bg-cream px-4 py-3 text-charcoal aria-invalid:border-alert";
 
 function FieldError({ id, children }: { id: string; children?: ReactNode }) {
   if (!children) return null;
   return (
-    <p id={id} className="mt-2 font-semibold text-[#a3271b]">
+    <p id={id} className="mt-2 font-semibold text-alert">
       {children}
     </p>
   );
