@@ -41,7 +41,8 @@ export async function submitInquiry(
     text: [
       `Name: ${values.name}`,
       `Email: ${values.email || "not given"}`,
-      `Mobile: ${values.mobile ? normalizeMobile(values.mobile) : "not given"}`,
+      // Also as typed: a Japanese number without +81 looks like a Philippine one.
+      `Mobile: ${values.mobile ? `${normalizeMobile(values.mobile)} (typed as ${values.mobile})` : "not given"}`,
       ...(typeof campaign === "string" && campaign
         ? [`Campaign: ${campaign.replace(/\s+/g, " ").slice(0, 500)}`]
         : []),
