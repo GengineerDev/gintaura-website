@@ -9,23 +9,30 @@ export const pageBlocks = {
     status: "published",
     heading: "Rooted in Nature. Inspired by Filipino Agriculture.",
     body: [
-      "GINTAURA brings together agricultural heritage and modern commerce to make carefully sourced natural products more accessible to Filipino households.",
-      "Our journey begins with malunggay and a family farming operation in San Pablo, Laguna.",
+      "GINTAURA is a new Philippine brand built around malunggay, known internationally as moringa. Our journey begins at our family’s farm in San Pablo, Laguna.",
+      "Our aim is to present Philippine malunggay clearly and honestly, to customers at home and to buyers abroad.",
     ],
   },
   farmTeaser: {
     status: "published",
-    heading: "Discover Where Our Journey Begins",
+    heading: "Malunggay from San Pablo, Philippines",
     body: [
-      "GINTAURA is rooted in a family agricultural operation in San Pablo, Laguna.",
+      "Our malunggay story begins at our family’s farm in San Pablo City, Laguna, south of Manila.",
     ],
   },
   beginning: {
     status: "published",
     heading: "The Beginning",
     body: [
-      "GINTAURA is a new Filipino brand with its roots in farming. It grew out of a family agricultural operation in San Pablo, Laguna.",
-      "The aim is simple: to make quality, locally sourced natural products easier for Filipino households to find and buy.",
+      "GINTAURA is a new Philippine brand built around malunggay, a tree found in gardens and kitchens across the country. It grew out of our family’s farm in San Pablo, Laguna.",
+      "We started with a simple aim: to present Philippine malunggay clearly and honestly, to customers at home and to buyers abroad.",
+    ],
+  },
+  approach: {
+    status: "published",
+    heading: "Our approach to information",
+    body: [
+      "We publish product details only after we have checked them. If something is still being confirmed, we say so.",
     ],
   },
   storyFarm: {
@@ -59,9 +66,9 @@ export const pageBlocks = {
   },
   farmIntroduction: {
     status: "published",
-    heading: "A family farm in San Pablo, Laguna",
+    heading: "Where our malunggay story begins",
     body: [
-      "Before GINTAURA was a brand, there was a farm. Our story starts with a family agricultural operation in San Pablo, Laguna.",
+      "Before GINTAURA was a brand, there was our family’s farm in San Pablo City, Laguna, south of Manila.",
     ],
   },
   farmHistory: {
@@ -71,9 +78,10 @@ export const pageBlocks = {
   },
   farmCultivation: {
     status: "published",
-    heading: "Beginning with malunggay",
+    heading: "Growing malunggay",
     body: [
-      "Malunggay (Moringa oleifera) is a familiar sight in Filipino gardens and kitchens. It is also where GINTAURA begins: our first four products are all made with malunggay.",
+      "Malunggay (Moringa oleifera) can be grown from cuttings, which are planted and cared for until new leaves appear.",
+      "The leaves are the part used in our products.",
     ],
   },
   /** Needs verified facts. Do not suggest the farm makes finished supplements. */
@@ -87,6 +95,28 @@ export const pageBlocks = {
     heading: "Growing together",
     body: [
       "As GINTAURA grows, we hope to create sustainable opportunities for local farmers and communities.",
+    ],
+  },
+  wholesaleTeaser: {
+    status: "published",
+    heading: "For wholesale and international buyers",
+    body: [
+      "Tell us which product you need, the quantity you have in mind and any specification or packaging requirements.",
+      "We welcome inquiries from Japan, South Korea, Canada, the Philippines and elsewhere. Availability, pricing, documents and shipping are confirmed case by case.",
+    ],
+  },
+  wholesaleNextSteps: {
+    status: "published",
+    heading: "What happens next",
+    body: [
+      "We review your request and tell you what we can and cannot confirm. An inquiry is not an order.",
+    ],
+  },
+  wholesaleNotice: {
+    status: "published",
+    heading: "Please note",
+    body: [
+      "We do not yet offer online ordering or standard international shipping. Pricing, documents, export arrangements and delivery are subject to confirmation.",
     ],
   },
 } satisfies Record<string, ContentBlock>;
@@ -105,6 +135,17 @@ export const commitments = [
     text: "Clear product descriptions and responsible communication.",
   },
   { title: "Accessible Ordering", text: "Simple ways to inquire and purchase." },
+] as const;
+
+/** What a wholesale buyer should tell us in the first message. */
+export const inquiryChecklist = [
+  "The product you need",
+  "Estimated quantity",
+  "Your country",
+  "Intended use",
+  "Specification or test requirements",
+  "Packaging and labeling needs",
+  "Your target date",
 ] as const;
 
 export const orderSteps = [

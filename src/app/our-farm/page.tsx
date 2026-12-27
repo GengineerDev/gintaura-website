@@ -1,3 +1,4 @@
+import { BreadcrumbData } from "@/components/json-ld";
 import { StorySection } from "@/components/story-section";
 import { ButtonLink, Container, PageIntro } from "@/components/ui";
 import { getBlock } from "@/features/content/queries";
@@ -6,9 +7,9 @@ import { getMedia } from "@/features/media/queries";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Our Farm",
+  title: "Malunggay from San Pablo, Philippines",
   description:
-    "Meet the family agricultural operation in San Pablo, Laguna, where the GINTAURA story begins.",
+    "Visit our family’s farm in San Pablo City, Laguna, Philippines, where the GINTAURA malunggay (moringa) story begins.",
   path: "/our-farm",
 });
 
@@ -37,10 +38,11 @@ export default async function OurFarmPage() {
 
   return (
     <>
-      <PageIntro title="Where our journey begins">
-        <p>San Pablo, Laguna is home to the family farm behind GINTAURA.</p>
+      <BreadcrumbData trail={[{ name: "Our Farm", path: "/our-farm" }]} />
+      <PageIntro title="Malunggay from San Pablo, Philippines">
+        <p>Welcome to our family’s farm, where we grow malunggay, also known as moringa.</p>
       </PageIntro>
-      <StorySection block={introduction} media={introductionImage} />
+      <StorySection block={introduction} media={introductionImage} eager />
       <StorySection block={history} media={null} />
       <StorySection block={cultivation} media={cultivationImage} mediaFirst tinted />
       <StorySection block={production} media={null} />
@@ -50,7 +52,7 @@ export default async function OurFarmPage() {
             <h2 className="mb-8">Around the farm</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {gallery.map((item) => (
-                <MediaFrame key={item.id} item={item} sizes="(min-width: 1024px) 360px, 100vw" />
+                <MediaFrame key={item.id} item={item} sizes="(min-width: 1024px) 360px, calc(100vw - 40px)" />
               ))}
             </div>
           </Container>
@@ -67,9 +69,12 @@ export default async function OurFarmPage() {
       <StorySection block={partnerships} media={null} />
       <Container className="py-16">
         <h2>See what we are preparing</h2>
-        <ButtonLink href="/shop" className="mt-7">
-          Explore Our Products
-        </ButtonLink>
+        <div className="mt-7 flex flex-wrap gap-4">
+          <ButtonLink href="/shop">Explore Our Products</ButtonLink>
+          <ButtonLink href="/wholesale" variant="secondary">
+            Wholesale Inquiries
+          </ButtonLink>
+        </div>
       </Container>
     </>
   );

@@ -13,7 +13,8 @@ export const business: BusinessDetails = {
   },
   contact: {
     phone: null,
-    email: null,
+    // Change to hello@gintaura.com once that inbox works.
+    email: "gintaura.ph@gmail.com",
     address: null,
   },
 };

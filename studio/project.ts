@@ -1,5 +1,5 @@
 /**
- * The project ID is not secret. Replace the placeholder with GINTAURA's own ID.
+ * GINTAURA's Sanity project. The project ID is not secret.
  */
-export const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'replace-me'
+export const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'fllgm1o9'
 export const dataset = 'production'

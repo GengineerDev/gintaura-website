@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { reviewBuiltInContent } from "@/config/content-review";
 import { type CmsConfig, resolveCmsConfig } from "./config";
 import { type CmsContent, mapCmsContent } from "./map-content";
 import { contentQuery } from "./query";
@@ -36,6 +37,7 @@ async function loadContent(config: CmsConfig): Promise<CmsContent | null> {
 
 /** null means "use the built-in content in `src/content`". */
 export async function getCmsContent(): Promise<CmsContent | null> {
+  if (reviewBuiltInContent && process.env.VERCEL_ENV === "preview") return null;
   const config = resolveCmsConfig({
     SANITY_PROJECT_ID: process.env.SANITY_PROJECT_ID,
     SANITY_DATASET: process.env.SANITY_DATASET,

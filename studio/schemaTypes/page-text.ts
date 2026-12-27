@@ -19,7 +19,7 @@ export const pageText = defineType({
     defineField({
       name: 'visible',
       title: 'Show on the website',
-      description: 'Turn on only after GINTAURA’s leadership has approved this text.',
+      description: 'Turn on only after GINTAURA’s leadership has approved this text. Do not press Publish before then: published text can be read by others, even when hidden here.',
       type: 'boolean',
       initialValue: false,
     }),

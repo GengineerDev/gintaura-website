@@ -17,6 +17,8 @@
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
   --breakpoint-xs: 26rem;
+  /* The narrowest screen that fits the full header menu. */
+  --breakpoint-nav: 68rem;
 }
 
 @layer base {

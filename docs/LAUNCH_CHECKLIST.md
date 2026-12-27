@@ -5,11 +5,18 @@
 - [ ] Approve mission and vision (`pages.ts`, currently draft)
 - [ ] Confirm "approximately seven years" of farm operation (draft)
 - [ ] Confirm farm history, size and production details
-- [ ] Phone number, email and address (`business.ts`)
+- [ ] Phone number and address (`business.ts`)
 - [x] Facebook and Instagram page addresses
 - [ ] New Facebook address, once the `gintaura.ph` username is confirmed active
 - [ ] TikTok page address (hidden until then)
 - [ ] Registered business name and registration details
+- [x] The San Pablo farm belongs to the family (confirmed by the owner, 27 December 2026)
+- [x] Business email: gintaura.ph@gmail.com
+- [ ] Change it to hello@gintaura.com once that inbox is set up and tested
+
+## Wholesale page
+
+Inquiries only. Keep prices, minimum orders, certifications and export arrangements off the page until each is confirmed with documents on file.
 
 ## Each product
 

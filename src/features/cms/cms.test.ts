@@ -19,9 +19,10 @@ import { buildSeed } from "./seed";
 const config = { projectId: "abc12345", dataset: "production" };
 const cdn = "https://cdn.sanity.io/images/abc12345/production";
 
-/** Runs the website's real query against documents, as Sanity would. */
+/** Runs the website's real query as an anonymous visitor, who cannot see drafts. */
 async function load(documents: Record<string, unknown>[]) {
-  const reply = await (await evaluate(parse(contentQuery), { dataset: documents })).get();
+  const dataset = documents.filter(({ _id }) => !String(_id).startsWith("drafts."));
+  const reply = await (await evaluate(parse(contentQuery), { dataset })).get();
   return mapCmsContent(reply, config);
 }
 
@@ -37,11 +38,21 @@ const photo = {
 const ref = (id: string) => ({ asset: { _type: "reference", _ref: id } });
 
 describe("the imported starting content", () => {
-  it("matches the built-in content exactly", async () => {
+  it("keeps unapproved text in drafts", () => {
+    const hidden = buildSeed().filter(({ visible }) => visible === false);
+    const drafts = buildSeed().filter(({ _id }) => String(_id).startsWith("drafts."));
+    expect(drafts).toEqual(hidden);
+  });
+
+  it("matches the approved built-in content exactly", async () => {
     const content = await load(buildSeed());
     expect(content?.business).toEqual({ contact: business.contact, social: business.social });
-    expect(content?.pageText).toEqual(pageBlocks);
-    expect(content?.faqs).toEqual(faqs);
+    expect(content?.pageText).toEqual(
+      Object.fromEntries(
+        Object.entries(pageBlocks).filter(([, { status }]) => status === "published"),
+      ),
+    );
+    expect(content?.faqs).toEqual(faqs.filter(({ status }) => status === "published"));
     expect(content?.products?.map(toPublicProduct)).toEqual(products.map(toPublicProduct));
     expect(content?.media).toEqual([]);
   });

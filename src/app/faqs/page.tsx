@@ -1,10 +1,11 @@
+import { BreadcrumbData } from "@/components/json-ld";
 import { ButtonLink, Container, PageIntro } from "@/components/ui";
 import { getFaqs } from "@/features/content/queries";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "FAQs",
-  description: "Answers to common questions about GINTAURA and its malunggay products.",
+  title: "Moringa and Malunggay Questions",
+  description: "Is malunggay the same as moringa? Can I order now? Do you accept wholesale inquiries? Read answers to common questions about GINTAURA.",
   path: "/faqs",
 });
 
@@ -12,6 +13,7 @@ export default async function FaqsPage() {
   const faqs = await getFaqs();
   return (
     <>
+      <BreadcrumbData trail={[{ name: "FAQs", path: "/faqs" }]} />
       <PageIntro title="Frequently Asked Questions" />
       <Container className="pb-20">
         <div className="max-w-3xl border-b border-forest/20">
@@ -35,9 +37,15 @@ export default async function FaqsPage() {
             </details>
           ))}
         </div>
-        <ButtonLink href="/contact" className="mt-10">
-          Contact Us
-        </ButtonLink>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <ButtonLink href="/contact">Contact Us</ButtonLink>
+          <ButtonLink href="/shop" variant="secondary">
+            Explore Our Products
+          </ButtonLink>
+          <ButtonLink href="/wholesale" variant="secondary">
+            Wholesale Inquiries
+          </ButtonLink>
+        </div>
       </Container>
     </>
   );

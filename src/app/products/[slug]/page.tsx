@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { JsonLd } from "@/components/json-ld";
+import { BreadcrumbData, JsonLd } from "@/components/json-ld";
 import { SocialInquiryButtons } from "@/components/social-links";
 import { ButtonLink, Container, Paragraphs } from "@/components/ui";
 import { siteConfig } from "@/config/site";
@@ -24,13 +24,15 @@ export async function generateStaticParams() {
   return (await getProducts()).map(({ slug }) => ({ slug }));
 }
 
+const shortName = ({ name }: Product) => name.replace(/^GINTAURA /, "");
+
 export async function generateMetadata({
   params,
 }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const product = await getProductBySlug((await params).slug);
   if (!product) return {};
   return pageMetadata({
-    title: product.name.replace(/^GINTAURA /, ""),
+    title: shortName(product),
     description: `${product.name}. ${product.shortDescription}`,
     path: `/products/${product.slug}`,
     index: isPublished(product),
@@ -99,6 +101,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         product={product}
         images={media.flatMap((item) => (item.kind === "image" ? [item.src] : []))}
       />
+      <BreadcrumbData
+        trail={[
+          { name: "Shop", path: "/shop" },
+          { name: shortName(product), path: `/products/${product.slug}` },
+        ]}
+      />
       <TrackProductView productId={product.id} productName={product.name} />
       <nav aria-label="Breadcrumb" className="mb-8">
         <Link href="/shop" className="inline-block py-2 font-medium text-forest underline underline-offset-4">
@@ -142,13 +150,16 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
           {!isPublished(product) && (
             <p className="mt-6 max-w-[52ch]">
-              We are preparing this product. Its price, size, ingredients and directions
-              will appear here once they are confirmed.
+              We are preparing this product. Sizes, packaging and specifications are being
+              finalized. For wholesale requirements, send us a message.
             </p>
           )}
 
           <div className="mt-8 flex flex-wrap gap-4">
             <SocialInquiryButtons links={social} />
+            <ButtonLink href="/wholesale" variant="secondary">
+              Wholesale Inquiries
+            </ButtonLink>
             <ButtonLink href="/how-to-order" variant="secondary">
               How ordering will work
             </ButtonLink>

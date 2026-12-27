@@ -11,9 +11,9 @@ const indexable = process.env.SITE_INDEXABLE === "true";
 /** Site-wide technical settings. Editable business content is in `src/content`. */
 export const siteConfig = {
   name: "GINTAURA",
-  title: "GINTAURA | Filipino Natural Products & Wellness",
+  title: "GINTAURA | Philippine Moringa (Malunggay) Products",
   description:
-    "Discover GINTAURA, a Filipino natural-products brand rooted in local agriculture. Explore our malunggay capsules, powder, flakes, and tea.",
+    "GINTAURA is a Philippine moringa (malunggay) brand. Explore our powder, flakes, capsules and tea, all coming soon, or send a wholesale inquiry.",
   url: resolveSiteUrl().replace(/\/+$/, ""),
   locale: "en-PH",
   indexable,

@@ -38,7 +38,7 @@ docs/             Guides
 1. **Foundation** - done.
 2. **Brand and layout** - done.
 3. **Informational pages, SEO and media structure** - done.
-4. **Content management** - built with Sanity; waiting to be connected to GINTAURA's project.
+4. **Content management** - Sanity project connected and filled. Goes live when `SANITY_PROJECT_ID` is set in Vercel.
 5. **Contact form and analytics** - built and switched off. See `DEPLOYMENT.md` for what turns them on. Meta events for carts and purchases arrive with phase 6.
 6. **Commerce** - cart, order requests, shipping, payments and order management. Needs the approvals in `LAUNCH_CHECKLIST.md`.
 

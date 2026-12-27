@@ -20,7 +20,7 @@ export function MobileMenu({ children }: { children?: ReactNode }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="nav:hidden">
       <button
         ref={buttonRef}
         type="button"
