@@ -5,6 +5,11 @@ import type { PolicySlug } from "@/features/content/types";
 import { pageMetadata } from "@/lib/metadata";
 import { ButtonLink, Container, DraftMark, PageIntro, Paragraphs } from "./ui";
 
+const formatDate = (date: string) =>
+  new Intl.DateTimeFormat("en-PH", { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+
 function policyTitle(slug: PolicySlug): string {
   return policyNavigation.find(({ href }) => href === `/${slug}`)?.label ?? "Policy";
 }
@@ -33,7 +38,14 @@ export async function PolicyPage({ slug }: { slug: PolicySlug }) {
       <Container className="pb-20">
         {policy ? (
           <div className="space-y-10">
-            <DraftMark status={policy.status} />
+            <div>
+              <DraftMark status={policy.status} />
+              <p>
+                {policy.effectiveOn
+                  ? `This policy takes effect on ${formatDate(policy.effectiveOn)}.`
+                  : "The effective date will be set when this policy is published."}
+              </p>
+            </div>
             {policy.sections.map(({ heading, body }) => (
               <section key={heading}>
                 <h2 className="mb-3 text-2xl">{heading}</h2>

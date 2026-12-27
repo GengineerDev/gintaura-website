@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { getPrivacyPolicyDate } from "@/features/content/readiness";
 import { isRateLimited } from "./rate-limit";
 import { isInquiryFormOpen, sendInquiryEmail } from "./send";
 import {
@@ -46,6 +47,9 @@ export async function submitInquiry(
         : []),
       "",
       values.message,
+      "",
+      // Validation refuses the form without this agreement. The email is the record of it.
+      `The sender ticked: I agree that GINTAURA may use these details to reply to me. Privacy Policy effective ${getPrivacyPolicyDate()}. Sent ${new Date().toISOString()}.`,
     ].join("\n"),
   });
   return sent ? { status: "sent" } : { status: "failed", values };

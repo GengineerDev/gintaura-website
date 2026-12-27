@@ -2,20 +2,21 @@ import type { Policy } from "@/features/content/types";
 
 /**
  * Working templates, not legal advice. Each stays hidden until reviewed and
- * changed to "published". [Square brackets] mark details still to be supplied.
+ * changed to "published" with an effective date. [Square brackets] mark details
+ * still to be supplied.
  */
 export const policies: readonly Policy[] = [
   {
     slug: "privacy-policy",
     title: "Privacy Policy",
     status: "draft",
+    effectiveOn: null,
     sections: [
       {
         heading: "Who we are",
         body: [
           "GINTAURA is a Philippine brand of malunggay (moringa) products. This website, gintaura.com, is operated by [registered business name or owner’s full name], [address]. “We” and “us” in this policy mean this operator.",
           "For any privacy question or request, contact [name and role of the privacy contact] at gintaura.ph@gmail.com.",
-          "This policy takes effect on [effective date].",
         ],
       },
       {
@@ -98,6 +99,7 @@ export const policies: readonly Policy[] = [
     slug: "terms",
     title: "Terms",
     status: "draft",
+    effectiveOn: null,
     sections: [
       {
         heading: "Using this website",
@@ -124,6 +126,7 @@ export const policies: readonly Policy[] = [
     slug: "shipping-policy",
     title: "Shipping Policy",
     status: "draft",
+    effectiveOn: null,
     sections: [
       { heading: "Delivery areas", body: ["[Confirm delivery coverage.]"] },
       { heading: "Fees and delivery times", body: ["[Confirm fees and estimates.]"] },
@@ -134,6 +137,7 @@ export const policies: readonly Policy[] = [
     slug: "returns-policy",
     title: "Returns Policy",
     status: "draft",
+    effectiveOn: null,
     sections: [
       { heading: "Damaged or incorrect items", body: ["[Confirm procedure and time limit.]"] },
       { heading: "Refunds", body: ["[Confirm refund method and timing.]"] },

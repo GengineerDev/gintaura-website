@@ -23,8 +23,9 @@ describe("published copy", () => {
   });
 
   it("never publishes a policy with blanks still to fill in", () => {
-    for (const { slug, status, sections } of policies) {
-      if (status === "published") expect(JSON.stringify(sections.map(({ body }) => body.join(" "))), slug).not.toMatch(/\[[^\]"]+\]/);
+    for (const { slug, sections, effectiveOn } of policies.filter(({ status }) => status === "published")) {
+      expect(sections.flatMap(({ body }) => body).join(" "), slug).not.toMatch(/\[[^\]]+\]/);
+      expect(effectiveOn, `${slug}: effective date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 

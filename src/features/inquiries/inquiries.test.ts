@@ -42,6 +42,14 @@ describe("normalizeMobile", () => {
     }
     expect(normalizeMobile("12345")).toBeNull();
   });
+  it("accepts other countries only with a country code", () => {
+    expect(normalizeMobile("+81 90-1234-5678")).toBe("+819012345678");
+    expect(normalizeMobile("0082 10 1234 5678")).toBe("+821012345678");
+    expect(normalizeMobile("+1 (416) 555-0123")).toBe("+14165550123");
+    for (const value of ["090-1234-5678", "416 555 0123", "+63 917 123", "+1234", "+0123456789", "+1 416 555 0123 ext 5"]) {
+      expect(normalizeMobile(value), value).toBeNull();
+    }
+  });
 });
 
 describe("isRateLimited", () => {

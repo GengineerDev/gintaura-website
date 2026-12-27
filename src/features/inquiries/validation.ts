@@ -19,10 +19,17 @@ function text(form: FormData, field: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-/** Accepts 09171234567, 639171234567 and +63 917 123 4567. */
+/**
+ * Accepts Philippine numbers in any usual form (09171234567, +63 917 123 4567).
+ * Numbers from other countries need + or 00 and the country code, because
+ * without it we could not tell which country to call.
+ */
 export function normalizeMobile(value: string): string | null {
-  const match = /^(?:\+?63|0)(9\d{9})$/.exec(value.replace(/[\s().-]/g, ""));
-  return match ? `+63${match[1]}` : null;
+  const compact = value.replace(/[\s().-]/g, "");
+  const philippine = /^(?:\+?63|0063|0)(9\d{9})$/.exec(compact);
+  if (philippine) return `+63${philippine[1]}`;
+  const international = /^(?:\+|00)([1-9]\d{7,14})$/.exec(compact);
+  return international && !international[1].startsWith("63") ? `+${international[1]}` : null;
 }
 
 export function validateInquiry(form: FormData): {
@@ -45,7 +52,7 @@ export function validateInquiry(form: FormData): {
     errors.email = "Please check your email address. Example: maria@example.com";
   }
   if (values.mobile && !normalizeMobile(values.mobile)) {
-    errors.mobile = "Please check your mobile number. Example: 0917 123 4567";
+    errors.mobile = "Please check your mobile number. Outside the Philippines, start with + and your country code. Examples: 0917 123 4567 or +81 90 1234 5678";
   }
   if (!values.message) errors.message = "Please write your message.";
   for (const field of Object.keys(limits) as (keyof InquiryValues)[]) {

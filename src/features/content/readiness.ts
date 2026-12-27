@@ -9,3 +9,8 @@ export function isPrivacyPolicyPublished(): boolean {
     ({ slug, status }) => slug === "privacy-policy" && status === "published",
   );
 }
+
+/** Identifies which version of the policy a person agreed to, as YYYY-MM-DD. */
+export function getPrivacyPolicyDate(): string {
+  return policies.find(({ slug }) => slug === "privacy-policy")?.effectiveOn ?? "not set";
+}

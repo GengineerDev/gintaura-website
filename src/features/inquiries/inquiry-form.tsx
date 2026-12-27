@@ -81,7 +81,8 @@ export function InquiryForm() {
       </div>
       <div>
         <label htmlFor="mobile" className="font-semibold">Mobile number</label>
-        <input id="mobile" name="mobile" type="tel" autoComplete="tel" maxLength={30} defaultValue={values?.mobile} className={inputStyle} {...invalid("mobile")} />
+        <input id="mobile" name="mobile" type="tel" autoComplete="tel" maxLength={30} defaultValue={values?.mobile} className={inputStyle} {...invalid("mobile")} aria-describedby={errors.mobile ? "mobile-hint mobile-error" : "mobile-hint"} />
+        <p id="mobile-hint" className="mt-2">Outside the Philippines, start with + and your country code.</p>
         <FieldError id="mobile-error">{errors.mobile}</FieldError>
       </div>
 

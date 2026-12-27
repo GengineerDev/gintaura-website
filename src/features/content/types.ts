@@ -20,6 +20,8 @@ export type Policy = {
   slug: PolicySlug;
   title: string;
   status: ContentStatus;
+  /** YYYY-MM-DD. Set when publishing, and change it with every new version. */
+  effectiveOn: string | null;
   sections: { heading: string; body: string[] }[];
 };
 
