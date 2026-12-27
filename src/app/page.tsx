@@ -16,14 +16,11 @@ import { MediaFrame } from "@/features/media/media-frame";
 import { getMedia } from "@/features/media/queries";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  ...pageMetadata({
-    title: siteConfig.title,
-    description: siteConfig.description,
-    path: "/",
-  }),
-  title: { absolute: siteConfig.title },
-};
+export const metadata = pageMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+});
 
 async function HeroArtwork() {
   const [hero] = await getMedia("home.hero");
@@ -57,10 +54,11 @@ async function HeroArtwork() {
 }
 
 export default async function HomePage() {
-  const [products, about, farm, [aboutImage], [farmVideo], social] = await Promise.all([
+  const [products, about, farm, wholesale, [aboutImage], [farmVideo], social] = await Promise.all([
     getProducts(),
     getBlock("about"),
     getBlock("farmTeaser"),
+    getBlock("wholesaleTeaser"),
     getMedia("home.about"),
     getMedia("home.farmVideo"),
     getSocialLinks(),
@@ -71,12 +69,25 @@ export default async function HomePage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Organization",
-          name: siteConfig.name,
-          url: siteConfig.url,
-          logo: `${siteConfig.url}${brandAssets.primaryStacked.src}`,
-          description: siteConfig.description,
-          ...(social.length > 0 && { sameAs: social.map(({ url }) => url) }),
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${siteConfig.url}/#organization`,
+              name: siteConfig.name,
+              url: siteConfig.url,
+              logo: `${siteConfig.url}${brandAssets.primaryStacked.src}`,
+              description: siteConfig.description,
+              ...(social.length > 0 && { sameAs: social.map(({ url }) => url) }),
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${siteConfig.url}/#website`,
+              name: siteConfig.name,
+              url: siteConfig.url,
+              inLanguage: "en",
+              publisher: { "@id": `${siteConfig.url}/#organization` },
+            },
+          ],
         }}
       />
 
@@ -85,15 +96,18 @@ export default async function HomePage() {
         <Sprig className="absolute -bottom-[245px] -left-16 hidden h-auto w-[580px] max-w-none -scale-x-100 rotate-[29deg] lg:block" />
         <Container className="relative grid items-center gap-8 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-14">
           <div className="lg:pb-24">
+            <p className="mb-4 text-lg font-semibold text-gold-ink">
+              Philippine moringa (malunggay)
+            </p>
             <h1>Nature’s Value, Everyday.</h1>
             <p className="mt-6 max-w-[42ch] text-xl">
-              Discover GINTAURA, a Filipino natural-products brand inspired by the richness
-              of local agriculture.
+              GINTAURA is a Philippine brand focused on malunggay, known internationally as
+              moringa. We are preparing four products: powder, flakes, capsules and tea.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink href="/shop">Explore Our Products</ButtonLink>
-              <ButtonLink href="/our-story" variant="secondary">
-                Discover Our Story
+              <ButtonLink href="/wholesale" variant="secondary">
+                Wholesale Inquiries
               </ButtonLink>
             </div>
           </div>
@@ -105,7 +119,7 @@ export default async function HomePage() {
         <Container>
           <h2>Our First Four Products</h2>
           <p className="mt-4 mb-10 max-w-[58ch]">
-            We are beginning with malunggay, in four everyday forms.
+            We are beginning with malunggay (moringa), in four everyday forms.
           </p>
           <ProductGrid products={products} />
         </Container>
@@ -137,6 +151,20 @@ export default async function HomePage() {
               <Paragraphs body={farm.body} />
               <ButtonLink href="/our-farm" className="mt-8">
                 Explore Our Farm
+              </ButtonLink>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {wholesale && (
+        <section className="border-t border-forest/15 py-16 sm:py-24">
+          <Container className="grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+            <h2>{wholesale.heading}</h2>
+            <div>
+              <Paragraphs body={wholesale.body} />
+              <ButtonLink href="/wholesale" className="mt-8">
+                Wholesale Inquiries
               </ButtonLink>
             </div>
           </Container>

@@ -12,7 +12,7 @@ export async function SiteHeader() {
   const { horizontal, horizontalCompact } = brandAssets;
   return (
     <header className="sticky top-0 z-40 border-b border-forest/10 bg-cream">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:py-1">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8 nav:py-1">
         <Link href="/" aria-label="GINTAURA home" className="shrink-0">
           <Image
             src={horizontalCompact.src}
@@ -20,7 +20,7 @@ export async function SiteHeader() {
             height={horizontalCompact.height}
             alt=""
             sizes="190px"
-            className="h-auto w-[150px] xs:w-[190px] lg:hidden"
+            className="h-auto w-[150px] xs:w-[190px] nav:hidden"
           />
           <Image
             src={horizontal.src}
@@ -28,10 +28,10 @@ export async function SiteHeader() {
             height={horizontal.height}
             alt=""
             sizes="225px"
-            className="hidden h-auto w-[225px] lg:block"
+            className="hidden h-auto w-[225px] nav:block"
           />
         </Link>
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center nav:flex">
           <nav aria-label="Main">
             <Suspense fallback={<NavList />}>
               <CurrentNavList />

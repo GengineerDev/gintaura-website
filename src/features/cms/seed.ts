@@ -9,6 +9,7 @@ export const pageTextNames: Record<keyof typeof pageBlocks, string> = {
   about: "Home: About GINTAURA",
   farmTeaser: "Home: Our farm",
   beginning: "Our Story: The beginning",
+  approach: "Our Story: Our approach to information",
   storyFarm: "Our Story: The farm",
   name: "Our Story: The name",
   mission: "Our Story: Mission",
@@ -18,6 +19,9 @@ export const pageTextNames: Record<keyof typeof pageBlocks, string> = {
   farmCultivation: "Our Farm: Malunggay",
   farmProduction: "Our Farm: Production and processing",
   farmPartnerships: "Our Farm: Partnerships",
+  wholesaleTeaser: "Home: Wholesale buyers",
+  wholesaleNextSteps: "Wholesale: What happens next",
+  wholesaleNotice: "Wholesale: Please note",
 };
 
 /**

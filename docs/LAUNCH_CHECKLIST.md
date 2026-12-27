@@ -10,6 +10,12 @@
 - [ ] New Facebook address, once the `gintaura.ph` username is confirmed active
 - [ ] TikTok page address (hidden until then)
 - [ ] Registered business name and registration details
+- [ ] Who owns the San Pablo farm. Until confirmed, the website does not call it a family farm
+- [ ] Business email for wholesale buyers
+
+## Wholesale page
+
+Inquiries only. Keep prices, minimum orders, certifications and export arrangements off the page until each is confirmed with documents on file.
 
 ## Each product
 

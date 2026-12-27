@@ -1,3 +1,4 @@
+import { BreadcrumbData } from "@/components/json-ld";
 import { OrderingNotice, OrderSteps } from "@/components/order-steps";
 import { SocialInquiryButtons } from "@/components/social-links";
 import { ButtonLink, Container, PageIntro } from "@/components/ui";
@@ -8,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "How to Order",
-  description: "The simple steps for ordering GINTAURA products once ordering opens.",
+  description: "The simple steps for ordering GINTAURA malunggay (moringa) products once ordering opens. Questions? Message us on our official pages.",
   path: "/how-to-order",
 });
 
@@ -17,6 +18,7 @@ export default async function HowToOrderPage() {
   const open = products.some(isPublished);
   return (
     <>
+      <BreadcrumbData trail={[{ name: "How to Order", path: "/how-to-order" }]} />
       <PageIntro title="How to Order">
         <p>Your GINTAURA products, just a few steps away.</p>
       </PageIntro>

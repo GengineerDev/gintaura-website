@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
 type PageMetadata = {
+  /** The brand is added at the end, unless the title already names it. */
   title: string;
   description: string;
   path: string;
@@ -16,13 +17,14 @@ export function pageMetadata({
   index = true,
 }: PageMetadata): Metadata {
   const allowed = index && siteConfig.indexable;
+  const fullTitle = title.includes(siteConfig.name) ? title : `${title} | ${siteConfig.name}`;
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     robots: { index: allowed, follow: siteConfig.indexable },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: path,
       siteName: siteConfig.name,
